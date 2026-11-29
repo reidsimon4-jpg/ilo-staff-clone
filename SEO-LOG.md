@@ -179,3 +179,8 @@ Next: backlog item 14(a) (new article on a topic buyers or builders search for).
 2026-11-28: Backlog item 14(a) done. New article "Steel Frame Villa Maintenance in Bali" (about 1,000 words) with FAQ and FAQPage schema; linked from articles.html; added to sitemap and llms.txt. Gap found: no article told owners what to check after handover. Only facts already on the site.
 Files: article-maintenance-steel-frame-villa-bali.html, articles.html, sitemap.xml, llms.txt, SEO-LOG.md
 Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or benefits.html).
+
+2026-11-29: Fix pass (backlog 14b). Simon had asked for the "2 to 3 times faster" claim to be removed from the site, and it had crept back into 17 pages on this branch. Removed it everywhere, plus the three "How much faster" FAQ items (lgs, knowledge-base, lgs-vs-traditional) and their schema. No replacement speed claim.
+Files: lgs, process, knowledge-base, 14 article pages, SEO-LOG.md
+Note: rebase of this branch on main hits conflicts (main is already merged in), so it was left as is.
+Next: backlog item 14(a) (new article on a topic buyers or builders search for).
