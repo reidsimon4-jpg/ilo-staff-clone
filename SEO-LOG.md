@@ -184,3 +184,7 @@ Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or 
 Files: lgs, process, knowledge-base, 14 article pages, SEO-LOG.md
 Note: rebase of this branch on main hits conflicts (main is already merged in), so it was left as is.
 Next: backlog item 14(a) (new article on a topic buyers or builders search for).
+
+2026-11-30: Backlog item 14(b) done. Older-page pass on /structural (builders page): its Further Reading section had three article links; added three more (hybrid steel, steel roof trusses, foundations). No new facts, no new numbers.
+Files: structural.html, SEO-LOG.md
+Next: backlog item 14(a) (new article on a topic buyers or builders search for).
