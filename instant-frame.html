@@ -44,6 +44,11 @@
         .if-steps li { counter-increment: s; position: relative; padding: 0 0 18px 44px }
         .if-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #0f172a; font-weight: 700; display: grid; place-items: center }
         .if-choices label { white-space: nowrap }
+        .if-quick { margin-top: 28px; border: 1px solid var(--border); border-radius: 16px; padding: 4px 20px }
+        .if-quick summary { cursor: pointer; font-weight: 600; padding: 14px 0; min-height: 44px }
+        .if-quick[open] summary { margin-bottom: 8px }
+        .if-quick .enquiry-form { padding: 0; border: 0; background: none; box-shadow: none }
+        .form-status a.wa-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 12px 18px; border-radius: 12px; background: #25d366; color: #052e16; font-weight: 700; text-decoration: none; min-height: 44px }
         .if-range { font-size: clamp(1.7rem, 3.2vw, 2.6rem) }
         @media (max-width: 860px) { .if-grid { grid-template-columns: 1fr; gap: 32px } }
         @media (max-width: 600px) {
@@ -53,7 +58,7 @@
             .if-lines td.num { font-weight: 600 }
         }
     </style>
-    <script src="/instant-frame.js?v=1" defer></script>
+    <script src="/instant-frame.js?v=2" defer></script>
     <script src="/analytics.js?v=1" defer></script>
 </head>
 
@@ -71,7 +76,7 @@
                 <a href="#how">How it works</a>
                 <a href="/structural">Frame kits</a>
                 <a href="/">Main site</a>
-                <a class="button small" href="#price">Get my price ↗</a>
+                <a class="button small" href="#request">Send my plan ↗</a>
             </nav>
         </div>
     </header>
@@ -80,24 +85,68 @@
         <section class="section" id="price" aria-labelledby="price-title">
             <div class="container if-grid">
                 <div>
-                    <p class="eyebrow pill">INSTANT FRAME PRICE</p>
-                    <h1 id="price-title">Your steel frame,<br><span>priced in seconds.</span></h1>
-                    <p class="lead">Tell us the floor area, storeys and roof. You get a price range for the frame,
-                        designed and engineered by us, roll formed in our own factory, delivered and installed if you
-                        want it.</p>
+                    <p class="eyebrow pill">INSTANT FRAME</p>
+                    <h1 id="price-title">Your steel frame,<br><span>in 3D and priced on WhatsApp.</span></h1>
+                    <p class="lead">Upload your plan. We frame it in our design software and send you a 3D model of
+                        your steel frame with its price on WhatsApp, usually within 15 minutes.</p>
                     <ol class="if-steps" id="how" aria-label="How it works">
-                        <li><strong>Instant price.</strong> A range from our current price list, based on the frame
-                            weight of homes we have built.</li>
-                        <li><strong>Design deposit.</strong> Upload your plan and pay the design deposit. Our engineers
-                            model your frame and make it PBG ready.</li>
-                        <li><strong>Firm quote.</strong> You see your frame in 3D and get a fixed price for the kit.</li>
-                        <li><strong>Order.</strong> 50% to start production. Nothing leaves the factory unpaid.</li>
+                        <li><strong>Upload your plan.</strong> Any floor plan with dimensions, plus your WhatsApp number.</li>
+                        <li><strong>3D frame and price on WhatsApp.</strong> A view-only 3D model of your steel frame,
+                            its weight and its price, usually within 15 minutes during Bali business hours.</li>
+                        <li><strong>Design deposit.</strong> Pay by bank transfer. Our engineers finalise the frame
+                            and make it PBG ready.</li>
+                        <li><strong>Firm quote and order.</strong> A fixed price for the kit. 50% to start production.</li>
                     </ol>
                 </div>
 
                 <div>
+                    <form id="request" class="enquiry-form if-request" name="instant-frame" method="POST"
+                        action="/instant-frame-thanks" data-netlify="true" netlify-honeypot="bot-field"
+                        enctype="multipart/form-data">
+                        <input type="hidden" name="form-name" value="instant-frame">
+                        <p class="hidden-field" aria-hidden="true"><label>Leave this field empty <input
+                                    name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                        <input type="hidden" name="floor_m2">
+                        <input type="hidden" name="storeys">
+                        <input type="hidden" name="roof">
+                        <input type="hidden" name="gauge">
+                        <input type="hidden" name="scope">
+                        <input type="hidden" name="region">
+                        <input type="hidden" name="estimate_lo">
+                        <input type="hidden" name="estimate_hi">
+                        <input type="hidden" name="design_deposit">
+                        <input type="hidden" name="price_list_date">
+                        <input type="hidden" name="ref">
+                        <h3>Get my 3D frame and price</h3>
+                        <p class="form-help">We send your model and price to your WhatsApp. Fields marked * are
+                            required.</p>
+                        <div class="form-grid">
+                            <label for="rq-name">Your name *<input id="rq-name" name="name" autocomplete="name"
+                                    required maxlength="100"></label>
+                            <label for="rq-email">Email<input id="rq-email" name="email" type="email"
+                                    autocomplete="email" maxlength="200"></label>
+                            <label for="rq-phone">WhatsApp number *<input id="rq-phone" name="phone" type="tel"
+                                    autocomplete="tel" inputmode="tel" required maxlength="30"
+                                    placeholder="+62 …"></label>
+                            <label for="rq-location">Site location *<input id="rq-location" name="location"
+                                    placeholder="Town / island" required maxlength="150"></label>
+                            <label for="rq-plan" class="full">Floor plan with dimensions *<input id="rq-plan"
+                                    name="plan" type="file" required accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"><span
+                                    class="field-hint">One file up to 8 MB. A plan without dimensions cannot be
+                                    modelled.</span></label>
+                            <label for="rq-message" class="full">Anything we should know?<textarea id="rq-message"
+                                    name="message" rows="3" maxlength="2000"
+                                    placeholder="Wall heights, roof pitch, site access, target start date…"></textarea></label>
+                        </div>
+                        <button class="button form-button" type="submit">Send my plan ↗</button>
+                        <p class="form-privacy">No plan yet? Use the quick ballpark below.</p>
+                        <p class="form-privacy">Your details go straight to our project team and are never shared.</p>
+                        <div id="request-status" class="form-status" role="status" tabindex="-1" hidden></div>
+                    </form>
+                    <details class="if-quick">
+                        <summary>No plan yet? Get a ballpark range now</summary>
                     <form id="calc" class="enquiry-form" novalidate>
-                        <h3>Price my frame</h3>
+                        
                         <label class="if-field" for="floorM2">Total floor area (m²) *
                             <input id="floorM2" name="floorM2" type="number" min="20" max="5000" step="1"
                                 inputmode="numeric" required placeholder="e.g. 200"></label>
@@ -155,47 +204,7 @@
                         <ul class="if-notes" id="r-notes"></ul>
                     </div>
 
-                    <form id="request" class="enquiry-form if-request" name="instant-frame" method="POST"
-                        action="/instant-frame-thanks" data-netlify="true" netlify-honeypot="bot-field"
-                        enctype="multipart/form-data" hidden>
-                        <input type="hidden" name="form-name" value="instant-frame">
-                        <p class="hidden-field" aria-hidden="true"><label>Leave this field empty <input
-                                    name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-                        <input type="hidden" name="floor_m2">
-                        <input type="hidden" name="storeys">
-                        <input type="hidden" name="roof">
-                        <input type="hidden" name="gauge">
-                        <input type="hidden" name="scope">
-                        <input type="hidden" name="region">
-                        <input type="hidden" name="estimate_lo">
-                        <input type="hidden" name="estimate_hi">
-                        <input type="hidden" name="design_deposit">
-                        <input type="hidden" name="price_list_date">
-                        <h3>Start my design</h3>
-                        <p class="form-help">Upload your plan and we will send the design deposit invoice. Fields
-                            marked * are required.</p>
-                        <div class="form-grid">
-                            <label for="rq-name">Your name *<input id="rq-name" name="name" autocomplete="name"
-                                    required maxlength="100"></label>
-                            <label for="rq-email">Email *<input id="rq-email" name="email" type="email"
-                                    autocomplete="email" required maxlength="200"></label>
-                            <label for="rq-phone">WhatsApp number *<input id="rq-phone" name="phone" type="tel"
-                                    autocomplete="tel" inputmode="tel" required maxlength="30"
-                                    placeholder="+62 …"></label>
-                            <label for="rq-location">Site location *<input id="rq-location" name="location"
-                                    placeholder="Town / island" required maxlength="150"></label>
-                            <label for="rq-plan" class="full">Floor plan with dimensions *<input id="rq-plan"
-                                    name="plan" type="file" required accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"><span
-                                    class="field-hint">One file up to 8 MB. A plan without dimensions cannot be
-                                    modelled.</span></label>
-                            <label for="rq-message" class="full">Anything we should know?<textarea id="rq-message"
-                                    name="message" rows="3" maxlength="2000"
-                                    placeholder="Wall heights, roof pitch, site access, target start date…"></textarea></label>
-                        </div>
-                        <button class="button form-button" type="submit">Send my plan ↗</button>
-                        <p class="form-privacy">Your details go straight to our project team and are never shared.</p>
-                        <div id="request-status" class="form-status" role="status" tabindex="-1" hidden></div>
-                    </form>
+                    </details>
                 </div>
             </div>
         </section>

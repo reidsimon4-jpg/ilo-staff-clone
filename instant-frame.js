@@ -1,5 +1,6 @@
-// Instant Frame page: menu toggle, instant price (via the instant-price Netlify
-// function, which asks the ILO portal), and the "Start my design" Netlify form.
+// Instant Frame page: menu toggle, the plan upload form (Netlify form; the portal frames the
+// plan in Framer and sends the 3D model + price back on WhatsApp), and the optional ballpark
+// price (via the instant-price Netlify function, which asks the ILO portal).
 (function () {
     const menuButton = document.querySelector('.menu-toggle');
     const navigation = document.getElementById('navigation');
@@ -56,7 +57,8 @@
                     '<tr><td>' + esc(l.label) + (l.note ? '<small>' + esc(l.note) + '</small>' : '') + '</td><td class="num">' + esc(span(l.lo, l.hi)) + '</td></tr>').join('');
                 $('r-deposit').textContent = rp(data.designDeposit);
                 $('r-notes').innerHTML = data.assumptions.map((a) => '<li>' + esc(a) + '</li>').join('') +
-                    (data.priceListDate ? '<li>Price list dated ' + esc(data.priceListDate) + '. Prices hold for 14 days.</li>' : '');
+                    (data.priceListDate ? '<li>Price list dated ' + esc(data.priceListDate) + '. Prices hold for 14 days.</li>' : '') +
+                    '<li>For the price of your actual frame, send your plan above.</li>';
                 result.hidden = false;
 
                 // Carry the numbers into the design request, so the team sees exactly what the client saw.
@@ -64,13 +66,19 @@
                 set('floor_m2', input.floorM2); set('storeys', input.storeys); set('roof', input.roof); set('gauge', input.gauge);
                 set('scope', input.scope); set('region', input.region); set('estimate_lo', data.total.lo); set('estimate_hi', data.total.hi);
                 set('design_deposit', data.designDeposit); set('price_list_date', data.priceListDate || '');
-                request.hidden = false;
                 if (window.iloTrack) window.iloTrack('instant_price', { floor_m2: input.floorM2, storeys: input.storeys, scope: input.scope });
                 result.scrollIntoView({ behavior: 'smooth', block: 'start' });
             })
             .catch(() => showError('Sorry, we could not reach our pricing. Please try again, or WhatsApp us on +62 857-3988-8885.'))
             .finally(() => { btn.disabled = false; btn.textContent = original; });
     });
+
+    // A short reference ties the uploaded plan to the client's WhatsApp chat: it goes in the form
+    // and in the pre-filled WhatsApp message, so the reply lands in the right conversation.
+    const WA = '6285739888885';
+    const newRef = () => 'IF-' + (Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 4)).toUpperCase();
+    const setRef = () => { const el = request.querySelector('[name="ref"]'); if (el) el.value = newRef(); };
+    setRef();
 
     const status = $('request-status');
     const MAX_FILE = 8 * 1024 * 1024;
@@ -88,14 +96,16 @@
         const original = btn.textContent;
         btn.disabled = true;
         btn.textContent = 'Sending…';
-        const deposit = request.querySelector('[name="design_deposit"]').value;
+        const ref = request.querySelector('[name="ref"]').value;
         fetch(request.getAttribute('action') || '/', { method: 'POST', body: new FormData(request) })
             .then((res) => {
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 request.reset();
-                show('<strong>Thanks, your plan is in.</strong><p>Within one working day we will send your design deposit invoice' +
-                    (deposit ? ' for <strong>' + esc(rp(Number(deposit))) + '</strong>' : '') +
-                    ', payable by bank transfer. Our engineers start on your frame as soon as it is paid.</p>', false);
+                setRef();
+                const wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi ILO, my plan reference is ' + ref);
+                show('<strong>Thanks, your plan is in. Reference ' + esc(ref) + '.</strong><p>Your 3D frame and price will come to ' +
+                    'your WhatsApp, usually within 15 minutes during Bali business hours. Send us a quick hello so our reply ' +
+                    'reaches you straight away:</p><a class="wa-go" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 Message us on WhatsApp</a>', false);
                 if (window.iloTrack) window.iloTrack('generate_lead', { form_name: 'instant-frame' });
             })
             .catch(() => show('<strong>Sorry, that did not send.</strong><p>Please try again, or WhatsApp your plan to ' +
