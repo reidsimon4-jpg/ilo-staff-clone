@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/structural.css?v=1">
+    <link rel="stylesheet" href="/structural.css?v=2">
     <style>
         .if-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: start }
         .if-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px }
@@ -58,7 +58,8 @@
             .if-lines td.num { font-weight: 600 }
         }
     </style>
-    <script src="/instant-frame.js?v=3" defer></script>
+    <script src="/plan-check.js?v=1" defer></script>
+    <script src="/instant-frame.js?v=4" defer></script>
     <script src="/analytics.js?v=1" defer></script>
 </head>
 
@@ -90,7 +91,7 @@
                     <p class="lead">Upload your plan. We frame it in our design software and send you a 3D model of
                         your steel frame with its price on WhatsApp, usually within 15 minutes.</p>
                     <ol class="if-steps" id="how" aria-label="How it works">
-                        <li><strong>Upload your plan.</strong> Any floor plan with dimensions, plus your WhatsApp number.</li>
+                        <li><strong>Upload your plan.</strong> A floor plan with dimensions (PDF, or a clear photo or screenshot), plus your WhatsApp number.</li>
                         <li><strong>3D frame and price on WhatsApp.</strong> A view-only 3D model of your steel frame,
                             its weight and its price, usually within 15 minutes during Bali business hours.</li>
                         <li><strong>Design deposit.</strong> Pay by bank transfer. Our engineers finalise the frame
@@ -139,9 +140,11 @@
                                 </div>
                             </fieldset>
                             <label for="rq-plan" class="full">Floor plan with dimensions *<input id="rq-plan"
-                                    name="plan" type="file" required accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"><span
-                                    class="field-hint">One file up to 8 MB. A plan without dimensions cannot be
-                                    modelled.</span></label>
+                                    name="plan" type="file" required accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
+                                    aria-describedby="rq-plan-hint rq-plan-check"><span id="rq-plan-hint"
+                                    class="field-hint">PDF, JPG or PNG, up to 8 MB. A photo or screenshot is fine if the room
+                                    sizes can be read. CAD file? Export it as a PDF first.</span><span id="rq-plan-check"
+                                    class="field-hint plan-check" role="alert" hidden></span></label>
                             <label for="rq-message" class="full">Anything we should know?<textarea id="rq-message"
                                     name="message" rows="3" maxlength="2000"
                                     placeholder="Wall heights, roof pitch, site access, target start date…"></textarea></label>

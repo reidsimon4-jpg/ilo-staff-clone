@@ -81,17 +81,42 @@
     setRef();
 
     const status = $('request-status');
-    const MAX_FILE = 8 * 1024 * 1024;
     const show = (html, isError) => { status.innerHTML = html; status.classList.toggle('error', !!isError); status.hidden = false; status.focus(); };
+
+    // The plan is checked the moment it is chosen (plan-check.js): a CAD file, an iPhone HEIC photo or a thumbnail-sized
+    // image is refused here with what to send instead, rather than failing later on WhatsApp.
+    const planInput = request.querySelector('input[type="file"][name="plan"]');
+    const planNote = $('rq-plan-check');
+    const PC = window.iloPlanCheck;
+    let planVerdict = null;
+    const showPlan = (v) => {
+        if (!planNote) return;
+        if (!v || v.ok) { planNote.hidden = true; planNote.textContent = ''; planInput.removeAttribute('aria-invalid'); return; }
+        planNote.innerHTML = '<strong>' + esc(v.title) + '</strong> ' + esc(v.help);
+        planNote.hidden = false;
+        planInput.setAttribute('aria-invalid', 'true');
+    };
+    const checkPlan = () => {
+        const f = planInput && planInput.files && planInput.files[0];
+        if (!f || !PC) { planVerdict = null; showPlan(null); return Promise.resolve(null); }
+        return PC.checkFile(f).then((v) => { planVerdict = v; showPlan(v); if (!v.ok && window.iloTrack) window.iloTrack('plan_refused', { reason: v.title }); return v; });
+    };
+    if (planInput) planInput.addEventListener('change', checkPlan);
 
     request.addEventListener('submit', (event) => {
         event.preventDefault();
         if (!request.reportValidity()) return;
-        const file = request.querySelector('input[type="file"]');
-        if (file && file.files[0] && file.files[0].size > MAX_FILE) {
-            show('<strong>That file is too large.</strong><p>Please attach a plan under 8 MB, or send it by WhatsApp.</p>', true);
-            return;
-        }
+        checkPlan().then((v) => {
+            if (v && !v.ok) {
+                show('<strong>Your plan file can’t be used.</strong><p>' + esc(v.title) + ' See the note under the file box for what to send instead.</p>', true);
+                planInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            sendRequest();
+        });
+    });
+
+    function sendRequest() {
         const btn = request.querySelector('button[type="submit"]');
         const original = btn.textContent;
         btn.disabled = true;
@@ -107,6 +132,7 @@
                 request.reset();
                 setRef();
                 const wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi ILO, my plan reference is ' + ref);
+                showPlan(null);
                 show('<strong>Thanks, your plan is in. Reference ' + esc(ref) + '.</strong><p>Your 3D frame and price will come to ' +
                     'your WhatsApp, usually within 15 minutes during Bali business hours. Send us a quick hello so our reply ' +
                     'reaches you straight away:</p><a class="wa-go" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 Message us on WhatsApp</a>', false);
@@ -115,5 +141,5 @@
             .catch(() => show('<strong>Sorry, that did not send.</strong><p>Please try again, or WhatsApp your plan to ' +
                 '<a href="https://wa.me/6285739888885" target="_blank" rel="noopener">+62 857-3988-8885</a>.</p>', true))
             .finally(() => { btn.disabled = false; btn.textContent = original; });
-    });
+    }
 })();
