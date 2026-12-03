@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instant Steel Frame Price | Infinity Structural</title>
+    <meta name="description"
+        content="Get an instant price range for a light gauge steel frame in Bali, Lombok or East Java. Designed, engineered, roll formed in our own factory, delivered and installed.">
+    <link rel="canonical" href="https://www.ilo.net.au/instant-frame">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Instant Steel Frame Price | Infinity Structural">
+    <meta property="og:description"
+        content="Floor area, storeys and roof in, frame price range out. Then we design and engineer it for you.">
+    <meta property="og:url" content="https://www.ilo.net.au/instant-frame">
+    <meta property="og:image" content="https://www.ilo.net.au/img-site-canggu.jpg">
+    <meta property="og:site_name" content="Infinity Living Options">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/structural.css?v=1">
+    <style>
+        .if-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: start }
+        .if-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px }
+        .if-choices label { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-weight: 500 }
+        .if-choices input { accent-color: var(--accent); margin: 0 }
+        .if-choices label:has(input:checked) { border-color: var(--accent); background: rgba(56, 189, 248, .12) }
+        .if-field { display: block; margin-bottom: 18px; font-weight: 600 }
+        .if-result[hidden], .if-request[hidden] { display: none }
+        .if-range { font-family: Outfit, Inter, Arial, sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--accent); margin: 4px 0 8px; letter-spacing: -.03em }
+        .if-lines { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .95rem }
+        .if-lines th, .if-lines td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--border); vertical-align: top }
+        .if-lines td.num { text-align: right; white-space: nowrap; padding-left: 16px }
+        .if-lines small { display: block; color: var(--muted); font-weight: 400 }
+        .if-deposit { border: 1px solid var(--accent); border-radius: 14px; padding: 18px 20px; margin: 18px 0; background: rgba(56, 189, 248, .07) }
+        .if-deposit strong { font-size: 1.25rem }
+        .if-notes { color: var(--muted); font-size: .9rem; padding-left: 18px }
+        .if-error { border: 1px solid #f87171; border-radius: 12px; padding: 14px 16px; color: #fecaca }
+        .if-steps { counter-reset: s; list-style: none; padding: 0; margin: 24px 0 }
+        .if-steps li { counter-increment: s; position: relative; padding: 0 0 18px 44px }
+        .if-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #0f172a; font-weight: 700; display: grid; place-items: center }
+        .if-choices label { white-space: nowrap }
+        .if-range { font-size: clamp(1.7rem, 3.2vw, 2.6rem) }
+        @media (max-width: 860px) { .if-grid { grid-template-columns: 1fr; gap: 32px } }
+        @media (max-width: 600px) {
+            .if-lines, .if-lines tbody, .if-lines tr, .if-lines td { display: block }
+            .if-lines tr { border-bottom: 1px solid var(--border); padding: 9px 0 }
+            .if-lines td, .if-lines td.num { border: 0; padding: 2px 0; text-align: left; white-space: normal }
+            .if-lines td.num { font-weight: 600 }
+        }
+    </style>
+    <script src="/instant-frame.js?v=1" defer></script>
+    <script src="/analytics.js?v=1" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="/structural" aria-label="Infinity Structural">
+                <img src="/logo-infinity.png" width="126" height="81" alt="Infinity Living Options">
+                <span>STRUCTURAL<small>PT Infinity Living Options</small></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span
+                    aria-hidden="true">☰</span></button>
+            <nav id="navigation" aria-label="Main navigation">
+                <a href="#how">How it works</a>
+                <a href="/structural">Frame kits</a>
+                <a href="/">Main site</a>
+                <a class="button small" href="#price">Get my price ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="section" id="price" aria-labelledby="price-title">
+            <div class="container if-grid">
+                <div>
+                    <p class="eyebrow pill">INSTANT FRAME PRICE</p>
+                    <h1 id="price-title">Your steel frame,<br><span>priced in seconds.</span></h1>
+                    <p class="lead">Tell us the floor area, storeys and roof. You get a price range for the frame,
+                        designed and engineered by us, roll formed in our own factory, delivered and installed if you
+                        want it.</p>
+                    <ol class="if-steps" id="how" aria-label="How it works">
+                        <li><strong>Instant price.</strong> A range from our current price list, based on the frame
+                            weight of homes we have built.</li>
+                        <li><strong>Design deposit.</strong> Upload your plan and pay the design deposit. Our engineers
+                            model your frame and make it PBG ready.</li>
+                        <li><strong>Firm quote.</strong> You see your frame in 3D and get a fixed price for the kit.</li>
+                        <li><strong>Order.</strong> 50% to start production. Nothing leaves the factory unpaid.</li>
+                    </ol>
+                    <p class="tax-note">PT Infinity Living Options is non-PKP, so PPN is not charged.</p>
+                </div>
+
+                <div>
+                    <form id="calc" class="enquiry-form" novalidate>
+                        <h3>Price my frame</h3>
+                        <label class="if-field" for="floorM2">Total floor area (m²) *
+                            <input id="floorM2" name="floorM2" type="number" min="20" max="5000" step="1"
+                                inputmode="numeric" required placeholder="e.g. 200"></label>
+                        <fieldset class="if-field" style="border:0;padding:0;margin:0 0 18px">
+                            <legend>Storeys *</legend>
+                            <div class="if-choices">
+                                <label><input type="radio" name="storeys" value="1" checked> 1</label>
+                                <label><input type="radio" name="storeys" value="2"> 2</label>
+                                <label><input type="radio" name="storeys" value="3"> 3</label>
+                            </div>
+                        </fieldset>
+                        <fieldset class="if-field" style="border:0;padding:0;margin:0 0 18px">
+                            <legend>Roof *</legend>
+                            <div class="if-choices">
+                                <label><input type="radio" name="roof" value="gable" checked> Gable</label>
+                                <label><input type="radio" name="roof" value="hip"> Hip</label>
+                                <label><input type="radio" name="roof" value="skillion"> Skillion</label>
+                                <label><input type="radio" name="roof" value="flat"> Flat</label>
+                            </div>
+                        </fieldset>
+                        <fieldset class="if-field" style="border:0;padding:0;margin:0 0 18px">
+                            <legend>What do you need? *</legend>
+                            <div class="if-choices">
+                                <label><input type="radio" name="scope" value="kit"> Frame kit</label>
+                                <label><input type="radio" name="scope" value="delivered"> Kit, delivered</label>
+                                <label><input type="radio" name="scope" value="installed" checked> Delivered and
+                                    installed</label>
+                            </div>
+                        </fieldset>
+                        <fieldset class="if-field" style="border:0;padding:0;margin:0 0 18px">
+                            <legend>Where is it? *</legend>
+                            <div class="if-choices">
+                                <label><input type="radio" name="region" value="Bali" checked> Bali</label>
+                                <label><input type="radio" name="region" value="Lombok"> Lombok</label>
+                                <label><input type="radio" name="region" value="East Java"> East Java</label>
+                            </div>
+                        </fieldset>
+                        <input type="hidden" name="gauge" value="0.95">
+                        <button class="button form-button" type="submit">Show my price ↗</button>
+                        <div id="calc-error" class="if-error" role="alert" hidden></div>
+                    </form>
+
+                    <div id="result" class="price-card if-result" aria-live="polite" hidden>
+                        <span class="tag">INDICATIVE PRICE RANGE</span>
+                        <p class="if-range" id="r-range"></p>
+                        <p id="r-kg"></p>
+                        <table class="if-lines" aria-label="What the price includes">
+                            <tbody id="r-lines"></tbody>
+                        </table>
+                        <div class="if-deposit">
+                            Design deposit, paid first: <strong id="r-deposit"></strong>
+                            <p style="margin:6px 0 0">Covers your frame design and structural engineering, ready for
+                                PBG. Our team starts modelling as soon as it is paid.</p>
+                        </div>
+                        <ul class="if-notes" id="r-notes"></ul>
+                    </div>
+
+                    <form id="request" class="enquiry-form if-request" name="instant-frame" method="POST"
+                        action="/instant-frame-thanks" data-netlify="true" netlify-honeypot="bot-field"
+                        enctype="multipart/form-data" hidden>
+                        <input type="hidden" name="form-name" value="instant-frame">
+                        <p class="hidden-field" aria-hidden="true"><label>Leave this field empty <input
+                                    name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                        <input type="hidden" name="floor_m2">
+                        <input type="hidden" name="storeys">
+                        <input type="hidden" name="roof">
+                        <input type="hidden" name="gauge">
+                        <input type="hidden" name="scope">
+                        <input type="hidden" name="region">
+                        <input type="hidden" name="estimate_lo">
+                        <input type="hidden" name="estimate_hi">
+                        <input type="hidden" name="design_deposit">
+                        <input type="hidden" name="price_list_date">
+                        <h3>Start my design</h3>
+                        <p class="form-help">Upload your plan and we will send the design deposit invoice. Fields
+                            marked * are required.</p>
+                        <div class="form-grid">
+                            <label for="rq-name">Your name *<input id="rq-name" name="name" autocomplete="name"
+                                    required maxlength="100"></label>
+                            <label for="rq-email">Email *<input id="rq-email" name="email" type="email"
+                                    autocomplete="email" required maxlength="200"></label>
+                            <label for="rq-phone">WhatsApp number *<input id="rq-phone" name="phone" type="tel"
+                                    autocomplete="tel" inputmode="tel" required maxlength="30"
+                                    placeholder="+62 …"></label>
+                            <label for="rq-location">Site location *<input id="rq-location" name="location"
+                                    placeholder="Town / island" required maxlength="150"></label>
+                            <label for="rq-plan" class="full">Floor plan with dimensions *<input id="rq-plan"
+                                    name="plan" type="file" required accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"><span
+                                    class="field-hint">One file up to 8 MB. A plan without dimensions cannot be
+                                    modelled.</span></label>
+                            <label for="rq-message" class="full">Anything we should know?<textarea id="rq-message"
+                                    name="message" rows="3" maxlength="2000"
+                                    placeholder="Wall heights, roof pitch, site access, target start date…"></textarea></label>
+                        </div>
+                        <button class="button form-button" type="submit">Send my plan ↗</button>
+                        <p class="form-privacy">Your details go straight to our project team and are never shared.</p>
+                        <div id="request-status" class="form-status" role="status" tabindex="-1" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <img src="/logo-infinity.png" alt="Infinity Living Options" width="126" height="81" loading="lazy">
+                <strong>Infinity Structural</strong>
+                <p>PT Infinity Living Options<br>Banyuwangi · Bali · Lombok</p>
+            </div>
+            <div>
+                <strong>Project enquiries</strong>
+                <p>Sales &amp; Technical Team<br><a href="mailto:structural@ilo.net.au">structural@ilo.net.au</a><br><a
+                        href="https://wa.me/6285739888885">WhatsApp +62 857-3988-8885</a></p>
+            </div>
+            <div>
+                <strong>Indicative until designed</strong>
+                <p>The instant price is a range, not a quote. The firm price comes after your frame is designed and
+                    engineered.</p>
+                <a class="plain" href="/structural">Steel frame kits ↗</a><br>
+                <a class="plain" href="/lgs">What is light gauge steel?</a> · <a class="plain" href="/factory">Our
+                    factory</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© 2026 Infinity Living Options. Light gauge steel frame kits, Bali &amp; Lombok.</span>
+            <a href="#main">Back to top ↑</a>
+        </div>
+    </footer>
+</body>
+
+</html>
