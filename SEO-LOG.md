@@ -196,3 +196,7 @@ Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or 
 2026-12-02: Backlog item 14(b) done. Older-page pass on /process: Related Reading had four article links; added four more (frame delivery, two-storey villas, maintenance, choosing a builder). No new facts, no new numbers. Note: the local run again started from a stale branch and redid item 1; discarded and rebuilt from origin/seo-improvements.
 Files: process.html, sitemap.xml, SEO-LOG.md
 Next: backlog item 14(a) (new article on a topic buyers or builders search for).
+
+2026-12-03: Backlog item 14(a) done. New article "Hillside and Clifftop Plots in Bali: Steel Frame" (about 1,000 words) with FAQ and FAQPage schema; linked from articles.html and the frame delivery article; added to sitemap and llms.txt. Gap found: nothing covered sloping or clifftop plots (Ubud, Uluwatu). Only facts already on the site; engineering decisions left to the engineer. Note: the run again started from a stale local branch; reset to origin/seo-improvements. Rebase on main still conflicts, so it was left as is.
+Files: article-hillside-clifftop-steel-frame-bali.html, articles.html, article-frame-delivery-java-bali.html, sitemap.xml, llms.txt, SEO-LOG.md
+Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or benefits.html).
