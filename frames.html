@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ready-Priced Steel Frames | Infinity Structural</title>
+    <meta name="description"
+        content="Light gauge steel house frames already modelled and priced from our own factory's price list. Pick one, and we send it to you in 3D, priced for your site, on WhatsApp.">
+    <link rel="canonical" href="https://www.ilo.net.au/frames">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ready-Priced Steel Frames | Infinity Structural">
+    <meta property="og:description" content="Steel house frames already modelled and priced. Pick one and get it in 3D on WhatsApp.">
+    <meta property="og:url" content="https://www.ilo.net.au/frames">
+    <meta property="og:image" content="https://www.ilo.net.au/img-instant-frame.webp">
+    <meta property="og:site_name" content="Infinity Living Options">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/structural.css?v=1">
+    <style>
+        .fr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: 26px }
+        .fr-choices { display: flex; flex-wrap: wrap; gap: 8px }
+        .fr-choices label { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-weight: 500; white-space: nowrap }
+        .fr-choices input { accent-color: var(--accent); margin: 0 }
+        .fr-choices label:has(input:checked) { border-color: var(--accent); background: rgba(56, 189, 248, .12) }
+        .fr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px }
+        .fr-card { background: var(--surface); border: 1px solid #33465e; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column }
+        .fr-card img { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 860; object-fit: cover; background: #0b1220 }
+        .fr-grid:has(> .fr-card:only-child) { grid-template-columns: minmax(0, 1fr) }
+        .fr-card:only-child { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch }
+        .fr-card:only-child img { height: 100%; min-height: 320px }
+        @media (max-width: 780px) { .fr-card:only-child { display: flex } .fr-card:only-child img { height: auto; min-height: 0 } }
+        .fr-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1 }
+        .fr-body h3 { margin: 0 }
+        .fr-meta { font-size: .9rem; color: var(--muted) }
+        .fr-price { font-family: Outfit, Inter, Arial, sans-serif; font-size: 1.55rem; font-weight: 700; color: var(--accent); letter-spacing: -.02em; margin: 4px 0 0 }
+        .fr-sub { font-size: .9rem; color: var(--muted); margin: 0 }
+        .fr-body .button { margin-top: auto }
+        .fr-empty { border: 1px solid var(--border); border-radius: 14px; padding: 18px; color: var(--muted) }
+        .fr-pick[hidden] { display: none }
+        .fr-pick { margin-top: 34px }
+        .fr-pick h3 span { color: var(--accent) }
+        .wa-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 12px 18px; border-radius: 12px; background: #25d366; color: #052e16 !important; font-weight: 700; text-decoration: none; min-height: 44px }
+    </style>
+    <script src="/frames.js?v=1" defer></script>
+    <script src="/analytics.js?v=1" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="/structural" aria-label="Infinity Structural">
+                <img src="/logo-infinity.png" width="126" height="81" alt="Infinity Living Options">
+                <span>STRUCTURAL<small>PT Infinity Living Options</small></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
+            <nav id="navigation" aria-label="Main navigation">
+                <a href="/instant-frame">Send your own plan</a>
+                <a href="/structural">Frame kits</a>
+                <a href="/">Main site</a>
+                <a class="button small" href="#frames">Pick a frame ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="section" id="frames" aria-labelledby="frames-title">
+            <div class="container">
+                <div class="fr-top">
+                    <div>
+                        <p class="eyebrow pill">READY-PRICED FRAMES</p>
+                        <h1 id="frames-title">Steel house frames,<br><span>already modelled and priced.</span></h1>
+                        <p class="lead">Each frame here is a real model from our design software, priced from the kilograms in it with our current price list. Pick one and we send it to you in 3D on WhatsApp, priced for your site.</p>
+                    </div>
+                    <fieldset style="border:0;padding:0;margin:0">
+                        <legend style="font-weight:600;margin-bottom:6px">Where is it?</legend>
+                        <div class="fr-choices" id="region">
+                            <label><input type="radio" name="fr-region" value="Bali" checked> Bali</label>
+                            <label><input type="radio" name="fr-region" value="Lombok"> Lombok</label>
+                            <label><input type="radio" name="fr-region" value="East Java"> East Java</label>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="fr-grid" id="grid" aria-live="polite">
+                    <article class="fr-card">
+                        <img src="/img-instant-frame.webp" width="1400" height="860" alt="The Banksia steel frame">
+                        <div class="fr-body">
+                            <h3>The Banksia</h3>
+                            <p class="fr-meta">3 bedrooms · single storey · 201 m² · 4,274 kg of steel</p>
+                            <p class="fr-sub">Loading today's price…</p>
+                        </div>
+                    </article>
+                </div>
+                <p class="fr-sub" id="pl" style="margin-top:14px"></p>
+
+                <form id="pick" class="enquiry-form fr-pick" name="frame-catalogue" method="POST" action="/instant-frame-thanks"
+                    data-netlify="true" netlify-honeypot="bot-field" hidden>
+                    <input type="hidden" name="form-name" value="frame-catalogue">
+                    <p class="hidden-field" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                    <input type="hidden" name="catalogue">
+                    <input type="hidden" name="ref">
+                    <input type="hidden" name="region">
+                    <h3>Send me <span id="pick-name">this frame</span> in 3D</h3>
+                    <p class="form-help">We send the 3D frame and its price for your site to your WhatsApp. Fields marked * are required.</p>
+                    <div class="form-grid">
+                        <label for="pk-name">Your name *<input id="pk-name" name="name" autocomplete="name" required maxlength="100"></label>
+                        <label for="pk-phone">WhatsApp number *<input id="pk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="+62 …"></label>
+                        <label for="pk-location" class="full">Site location<input id="pk-location" name="location" placeholder="Town / island" maxlength="150"></label>
+                        <label for="pk-message" class="full">Changes you have in mind<textarea id="pk-message" name="message" rows="3" maxlength="2000" placeholder="An extra bedroom, a bigger deck, a different roof…"></textarea></label>
+                    </div>
+                    <button class="button form-button" type="submit">Send it to my WhatsApp ↗</button>
+                    <p class="form-privacy">Your details go straight to our project team and are never shared.</p>
+                    <div id="pick-status" class="form-status" role="status" tabindex="-1" hidden></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <img src="/logo-infinity.png" alt="Infinity Living Options" width="126" height="81" loading="lazy">
+                <strong>Infinity Structural</strong>
+                <p>PT Infinity Living Options<br>Banyuwangi · Bali · Lombok</p>
+            </div>
+            <div>
+                <strong>Project enquiries</strong>
+                <p>Sales &amp; Technical Team<br><a href="mailto:structural@ilo.net.au">structural@ilo.net.au</a><br><a href="https://wa.me/6285739888885">WhatsApp +62 857-3988-8885</a></p>
+            </div>
+            <div>
+                <strong>Indicative until designed</strong>
+                <p>Prices are a range until your frame is engineered for your site. The firm price follows the paid design.</p>
+                <a class="plain" href="/instant-frame">Send your own plan ↗</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© 2026 Infinity Living Options. Light gauge steel frame kits, Bali &amp; Lombok.</span>
+            <a href="#main">Back to top ↑</a>
+        </div>
+    </footer>
+</body>
+
+</html>

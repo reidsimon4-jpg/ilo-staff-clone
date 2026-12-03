@@ -1,5 +1,5 @@
-// Instant Frame price (ilo.net.au/instant-frame). The browser posts the building
-// facts here; this function asks the ILO portal, which prices them from the
+// Instant Frame price (ilo.net.au/instant-frame and /frames). The browser posts the building
+// facts (or { catalogue: true, region }) here; this function asks the ILO portal, which prices them from the
 // master price book (approved rates only, 40% floor) and sends back the range.
 // The portal token stays on Netlify and never reaches the browser.
 //
@@ -20,7 +20,9 @@ export default async (req) => {
     } catch {
         return json({ ok: false, error: 'Something went wrong reading the form. Please try again.' }, 400)
     }
-    const input = {
+    // The ready-priced frames page asks for the catalogue (each frame priced from its real Framer weight).
+    const catalogue = b && b.catalogue === true
+    const input = catalogue ? { catalogue: true, region: String((b && b.region) || 'Bali') } : {
         floorM2: Number(b && b.floorM2),
         storeys: Number(b && b.storeys),
         roof: String((b && b.roof) || ''),
@@ -28,7 +30,7 @@ export default async (req) => {
         scope: String((b && b.scope) || ''),
         region: String((b && b.region) || ''),
     }
-    if (!(input.floorM2 >= 20 && input.floorM2 <= 5000)) return json({ ok: false, error: 'Floor area must be between 20 and 5,000 m².' }, 400)
+    if (!catalogue && !(input.floorM2 >= 20 && input.floorM2 <= 5000)) return json({ ok: false, error: 'Floor area must be between 20 and 5,000 m².' }, 400)
 
     const portalUrl = process.env.PORTAL_URL
     const token = process.env.CONNECT_TOKEN

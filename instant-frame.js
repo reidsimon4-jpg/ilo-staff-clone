@@ -96,6 +96,10 @@
         const original = btn.textContent;
         btn.disabled = true;
         btn.textContent = 'Sending…';
+        // The region picked on the upload form wins over the ballpark's (the portal prices delivery and install by region).
+        const pick = request.querySelector('[name="region_pick"]:checked');
+        const regionField = request.querySelector('[name="region"]');
+        if (pick && regionField) regionField.value = pick.value;
         const ref = request.querySelector('[name="ref"]').value;
         fetch(request.getAttribute('action') || '/', { method: 'POST', body: new FormData(request) })
             .then((res) => {

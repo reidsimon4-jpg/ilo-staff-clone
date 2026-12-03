@@ -58,7 +58,7 @@
             .if-lines td.num { font-weight: 600 }
         }
     </style>
-    <script src="/instant-frame.js?v=2" defer></script>
+    <script src="/instant-frame.js?v=3" defer></script>
     <script src="/analytics.js?v=1" defer></script>
 </head>
 
@@ -130,6 +130,14 @@
                                     placeholder="+62 …"></label>
                             <label for="rq-location">Site location *<input id="rq-location" name="location"
                                     placeholder="Town / island" required maxlength="150"></label>
+                            <fieldset class="full if-field" style="border:0;padding:0;margin:0">
+                                <legend>Where is it? *</legend>
+                                <div class="if-choices">
+                                    <label><input type="radio" name="region_pick" value="Bali" checked> Bali</label>
+                                    <label><input type="radio" name="region_pick" value="Lombok"> Lombok</label>
+                                    <label><input type="radio" name="region_pick" value="East Java"> East Java</label>
+                                </div>
+                            </fieldset>
                             <label for="rq-plan" class="full">Floor plan with dimensions *<input id="rq-plan"
                                     name="plan" type="file" required accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"><span
                                     class="field-hint">One file up to 8 MB. A plan without dimensions cannot be
@@ -139,7 +147,7 @@
                                     placeholder="Wall heights, roof pitch, site access, target start date…"></textarea></label>
                         </div>
                         <button class="button form-button" type="submit">Send my plan ↗</button>
-                        <p class="form-privacy">No plan yet? Use the quick ballpark below.</p>
+                        <p class="form-privacy">No plan yet? <a href="/frames">Pick a ready-priced frame</a>, or use the quick ballpark below.</p>
                         <p class="form-privacy">Your details go straight to our project team and are never shared.</p>
                         <div id="request-status" class="form-status" role="status" tabindex="-1" hidden></div>
                     </form>
