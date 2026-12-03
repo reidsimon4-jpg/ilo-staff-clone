@@ -13,10 +13,14 @@
 // non-2xx responses, which would create duplicate leads. The portal dedupes by
 // submission id as the real safety net, so we never rely on retries here.
 
-export default async (event) => {
+// A default export makes this a Functions v2 handler: Netlify passes a Request, so the body is read with req.text().
+// (It used to read event.body, the v1 shape — a stream here — so every submission failed to parse and never reached
+// the portal. Fixed 3 Dec 2026.) A string body (v1 / local test) is still accepted.
+export default async (req) => {
     let payload
     try {
-        payload = JSON.parse(event.body).payload
+        const raw = typeof req?.text === 'function' ? await req.text() : req?.body
+        payload = JSON.parse(raw).payload
     } catch {
         console.error('submission-created: could not parse event body')
         return new Response('ok', { status: 200 })
