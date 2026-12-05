@@ -6,13 +6,13 @@
 (function (root) {
     // Mobile numbers only: WhatsApp lives on mobiles. `n` = national digits without the leading 0.
     const COUNTRIES = [
-        { code: '62', label: 'Indonesia +62', ok: (n) => /^8\d{8,11}$/.test(n), example: '812 3456 7890' },
-        { code: '61', label: 'Australia +61', ok: (n) => /^4\d{8}$/.test(n), example: '412 345 678' },
-        { code: '65', label: 'Singapore +65', ok: (n) => /^[89]\d{7}$/.test(n), example: '8123 4567' },
-        { code: '64', label: 'New Zealand +64', ok: (n) => /^2\d{7,9}$/.test(n), example: '21 123 4567' },
-        { code: '44', label: 'United Kingdom +44', ok: (n) => /^7\d{9}$/.test(n), example: '7700 900123' },
-        { code: '1', label: 'USA / Canada +1', ok: (n) => /^[2-9]\d{9}$/.test(n), example: '415 555 0123' },
-        { code: '', label: 'Other (type +country code)', ok: null, example: '+31 6 1234 5678' },
+        { code: '62', label: 'ID +62', name: 'Indonesia', ok: (n) => /^8\d{8,11}$/.test(n), example: '812 3456 7890' },
+        { code: '61', label: 'AU +61', name: 'Australia', ok: (n) => /^4\d{8}$/.test(n), example: '412 345 678' },
+        { code: '65', label: 'SG +65', name: 'Singapore', ok: (n) => /^[89]\d{7}$/.test(n), example: '8123 4567' },
+        { code: '64', label: 'NZ +64', name: 'New Zealand', ok: (n) => /^2\d{7,9}$/.test(n), example: '21 123 4567' },
+        { code: '44', label: 'UK +44', name: 'UK', ok: (n) => /^7\d{9}$/.test(n), example: '7700 900123' },
+        { code: '1', label: 'US/CA +1', name: 'USA / Canada', ok: (n) => /^[2-9]\d{9}$/.test(n), example: '415 555 0123' },
+        { code: '', label: 'Other +', name: 'Other', ok: null, example: '+31 6 1234 5678' },
     ];
     const byCode = (c) => COUNTRIES.find((x) => x.code === c) || COUNTRIES[COUNTRIES.length - 1];
 
@@ -29,7 +29,7 @@
             const known = COUNTRIES.find((x) => x.code && digits.startsWith(x.code) && x.ok(digits.slice(x.code.length)));
             if (known) return done(known.code, digits.slice(known.code.length));
             if (digits.length < 8 || digits.length > 15) return { ok: false, error: 'That international number is too ' + (digits.length < 8 ? 'short' : 'long') + '. Check it, including the country code.' };
-            if (cc && byCode(cc).ok && digits.startsWith(cc)) return { ok: false, error: byCode(cc).label.split(' +')[0] + ' mobiles look like ' + byCode(cc).example + '. Check the number.' };
+            if (cc && byCode(cc).ok && digits.startsWith(cc)) return { ok: false, error: byCode(cc).name + ' mobiles look like ' + byCode(cc).example + '. Check the number.' };
             return done(null, digits);
         }
         const c = byCode(cc);
@@ -37,7 +37,7 @@
         if (digits.startsWith(c.code) && c.ok(digits.slice(c.code.length))) digits = digits.slice(c.code.length);
         digits = digits.replace(/^0+/, '');
         if (!c.ok(digits)) {
-            const name = c.label.split(' +')[0];
+            const name = c.name;
             return { ok: false, error: name + ' mobile numbers look like ' + c.example + ' (' + (digits.length) + ' digits typed). Check for a missing or extra digit.' };
         }
         return done(c.code, digits);
