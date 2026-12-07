@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="styles.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=7">
 
     <script type="application/ld+json">
   {
@@ -145,7 +145,7 @@
                     <a href="/instant-frame" class="btn btn-primary btn-lg">Send My Plan, Get a 3D Price →</a>
                     <a href="https://wa.me/6285739888885?text=Hi%20ILO%2C%20I%27d%20like%20to%20talk%20about%20an%20LGS%20project"
                         class="btn btn-secondary btn-lg">💬 Talk to Us</a>
-                    <a href="#configurator" class="btn btn-outline">Price My Build</a>
+                    <a href="#configurator" class="btn btn-outline">Price My Frame</a>
                     <a href="#" class="btn btn-outline" data-open-guide>📥 Free LGS Guide</a>
                 </div>
             </div>
@@ -451,53 +451,83 @@
     </section>
 
     <!-- ===================== BUILD & PRICE CONFIGURATOR ===================== -->
-    <section id="configurator" aria-label="LGS build and price configurator" class="holographic">
+    <!-- Price per m² (pathway 1 of 3). Priced live by the ILO portal from the master price book
+         (same source as /instant-frame), never from a table in this file. Frame only: ILO does not
+         publish full-build (shell / turnkey) prices; those are quoted by arrangement. -->
+    <section id="configurator" aria-label="LGS frame price per square metre" class="holographic">
         <span id="calculator" style="position:relative;top:-80px;"></span>
         <div class="container">
             <div class="section-header fade-in">
-                <span class="label">Interactive Tool · Real ILO Rates</span>
-                <h2>Build &amp; Price <span class="text-gradient">Your Project</span></h2>
-                <p>Configure your build and get a live estimate priced from our actual Bali rate database — then send
-                    it straight to WhatsApp for an exact quote.</p>
+                <span class="label">Live Price · From Our Price Book</span>
+                <h2>Price Your <span class="text-gradient">Steel Frame</span></h2>
+                <p>Three ways to price, depending on how far along you are. Start with a live price per m², send your
+                    plans for a 3D model and a detailed estimate, or go straight to engineering for your final price.</p>
+            </div>
+
+            <div class="pathways fade-in">
+                <a class="pathway active" href="#configurator">
+                    <span class="pathway-num">1</span>
+                    <strong>Price per m²</strong>
+                    <span>Live range for your floor area. 10 seconds, no plans needed.</span>
+                </a>
+                <a class="pathway" href="/instant-frame">
+                    <span class="pathway-num">2</span>
+                    <strong>Send your plans</strong>
+                    <span>We model your frame in 3D and send a detailed estimate to your WhatsApp.</span>
+                </a>
+                <a class="pathway" href="/instant-frame#request">
+                    <span class="pathway-num">3</span>
+                    <strong>Engineering &amp; final price</strong>
+                    <span>Pay the design fee, we engineer the frame, you get the final price and delivery plan.</span>
+                </a>
             </div>
 
             <div class="configurator fade-in glass-panel">
                 <div class="config-controls">
                     <div class="config-group">
-                        <label class="config-label">Building Type</label>
-                        <div class="seg-control" id="cfgType">
-                            <button class="seg active" data-val="villa">🏠 Villa</button>
-                            <button class="seg" data-val="townhouse">🏘️ Townhouse</button>
-                            <button class="seg" data-val="commercial">🏢 Commercial</button>
-                        </div>
-                    </div>
-
-                    <div class="config-group">
-                        <label class="config-label">Build Stage</label>
-                        <div class="seg-control seg-wrap" id="cfgTier">
-                            <button class="seg" data-val="structure">Frame &amp; Roof</button>
-                            <button class="seg" data-val="shell">Lockup Shell</button>
-                            <button class="seg active" data-val="turnkey">Turnkey</button>
-                            <button class="seg" data-val="premium">Turnkey Premium</button>
-                        </div>
-                    </div>
-
-                    <div class="config-group">
                         <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <label class="config-label">Floor Area</label>
+                            <label class="config-label" for="cfgArea">Floor Area</label>
                             <span class="calc-value" id="cfgAreaVal">150 m²</span>
                         </div>
-                        <input type="range" id="cfgArea" min="36" max="1000" value="150" step="2">
-                        <div class="range-ends"><span>36 m²</span><span>1,000 m²</span></div>
+                        <input type="range" id="cfgArea" min="40" max="1000" value="150" step="10">
+                        <div class="range-ends"><span>40 m²</span><span>1,000 m²</span></div>
                     </div>
 
                     <div class="config-group">
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <label class="config-label">Floors</label>
-                            <span class="calc-value" id="cfgFloorsVal">1 Floor</span>
+                        <label class="config-label">Storeys</label>
+                        <div class="seg-control" id="cfgFloors">
+                            <button class="seg active" data-val="1">1</button>
+                            <button class="seg" data-val="2">2</button>
+                            <button class="seg" data-val="3">3</button>
                         </div>
-                        <input type="range" id="cfgFloors" min="1" max="3" value="1" step="1">
-                        <div class="range-ends"><span>1</span><span>3</span></div>
+                    </div>
+
+                    <div class="config-group">
+                        <label class="config-label">Roof</label>
+                        <div class="seg-control" id="cfgRoof">
+                            <button class="seg active" data-val="gable">Gable</button>
+                            <button class="seg" data-val="hip">Hip</button>
+                            <button class="seg" data-val="skillion">Skillion</button>
+                            <button class="seg" data-val="flat">Flat</button>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label class="config-label">Package</label>
+                        <div class="seg-control" id="cfgScope">
+                            <button class="seg" data-val="kit">Kit</button>
+                            <button class="seg" data-val="delivered">Delivered</button>
+                            <button class="seg active" data-val="installed">Installed</button>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label class="config-label">Location</label>
+                        <div class="seg-control" id="cfgRegion">
+                            <button class="seg active" data-val="Bali">Bali</button>
+                            <button class="seg" data-val="Lombok">Lombok</button>
+                            <button class="seg" data-val="East Java">East Java</button>
+                        </div>
                     </div>
 
                     <div class="config-group">
@@ -511,26 +541,28 @@
                 </div>
 
                 <div class="config-result">
-                    <p class="config-result-label">Indicative Investment</p>
-                    <div class="result-amount" id="cfgAmount">A$89k – A$113k</div>
-                    <div class="result-amount-sub" id="cfgAmountSub" style="font-size:0.55em;opacity:0.72;font-weight:600;margin-top:2px;">≈ Rp 950 Juta – 1.21 Miliar</div>
-                    <p class="config-tier-desc" id="cfgTierDesc">Complete home: frame, envelope, interiors, MEP,
-                        tiling — move-in ready.</p>
+                    <p class="config-result-label">Steel frame, indicative</p>
+                    <div class="result-amount" id="cfgAmount">Pricing…</div>
+                    <div class="result-amount-sub" id="cfgAmountSub" style="font-size:0.55em;opacity:0.72;font-weight:600;margin-top:2px;"></div>
+                    <p class="config-tier-desc" id="cfgTierDesc">Engineered LGS frame with design, fixings, trucking and
+                        installation by our crew.</p>
 
                     <div class="config-stats">
                         <div class="config-stat">
-                            <span class="config-stat-num" id="cfgTime">~9 wks</span>
-                            <span class="config-stat-label">ILO build time</span>
+                            <span class="config-stat-num" id="cfgPerM2">–</span>
+                            <span class="config-stat-label">per m² of floor</span>
                         </div>
                         <div class="config-stat">
-                            <span class="config-stat-num" id="cfgSteel">~12 t</span>
+                            <span class="config-stat-num" id="cfgSteel">–</span>
                             <span class="config-stat-label">precision steel frame</span>
                         </div>
                     </div>
 
-                    <a href="#" id="cfgWhatsApp" class="btn btn-primary btn-lg"
-                        style="width:100%;justify-content:center;margin-top:24px;" target="_blank" rel="noopener">💬
-                        Send My Config to WhatsApp →</a>
+                    <a href="/instant-frame" class="btn btn-primary btn-lg"
+                        style="width:100%;justify-content:center;margin-top:24px;">📐 Send My Plans for a Detailed Estimate →</a>
+                    <a href="#" id="cfgWhatsApp" class="btn btn-secondary"
+                        style="width:100%;justify-content:center;margin-top:10px;" target="_blank" rel="noopener">💬
+                        Ask Us on WhatsApp</a>
 
                     <form name="configurator-lead" method="POST" data-netlify="true" netlify-honeypot="bot-field"
                         id="cfgEmailForm" class="cfg-email-form">
@@ -541,9 +573,11 @@
                         <button type="submit" class="btn btn-secondary">Send</button>
                     </form>
 
-                    <p class="config-disclaimer">* Indicative range from ILO's rate database (Apr 2026), excl. PPN,
-                        permits &amp; site-specific works. USD/AUD converted at indicative rates. Exact quote follows a
-                        free consultation.</p>
+                    <p class="config-disclaimer">* Indicative range, not a quote. Steel frame only (structure and
+                        roof frame): foundations, cladding, roofing, windows and finishes are not included. Priced live
+                        from our current price book; your real frame is priced from your plans, and the final price
+                        follows engineering. Full builds (shell or turnkey) are quoted by arrangement only.
+                        USD/AUD at indicative rates.</p>
                 </div>
             </div>
         </div>
@@ -826,7 +860,7 @@
         </div>
     </div>
 
-    <script src="main.js?v=9"></script>
+    <script src="main.js?v=10"></script>
     <script type="module" src="hero3d.js?v=3"></script>
 </body>
 
