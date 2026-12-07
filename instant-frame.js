@@ -122,7 +122,7 @@
     if (local) { local.addEventListener('blur', () => checkPhone(false)); local.addEventListener('input', () => { local.setCustomValidity(''); if (phoneNote.classList.contains('bad') || phoneNote.classList.contains('good')) checkPhone(false); }); }
     if (cc) cc.addEventListener('change', () => { if (local.value.trim()) checkPhone(false); local.placeholder = (PH.COUNTRIES.find((c) => c.code === cc.value) || {}).example || ''; });
 
-    // Two framed plans per WhatsApp number (Simon, 5 Dec 2026): after that a person prices it. Asked before the upload;
+    // Two framed plans per WhatsApp number: after that a person prices it. Asked before the upload;
     // the portal checks again at intake. If the check can't answer, the upload goes ahead.
     const allowed = (e164) => fetch('/.netlify/functions/plan-allowance', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: e164 }) })
         .then((r) => r.json()).then((d) => !(d && d.ok && d.allowed === false)).catch(() => true);
