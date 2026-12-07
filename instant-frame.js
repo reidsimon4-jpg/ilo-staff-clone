@@ -103,16 +103,49 @@
     };
     if (planInput) planInput.addEventListener('change', checkPlan);
 
+    // WhatsApp number (phone-check.js): a country and a number with that country's mobile shape, or no upload. The
+    // portal then waits for the client's own WhatsApp message (the confirm button below) before Framer runs.
+    const PH = window.iloPhoneCheck;
+    const cc = $('rq-cc');
+    const local = $('rq-phone-local');
+    const phoneNote = $('rq-phone-check');
+    if (cc && PH) cc.innerHTML = PH.COUNTRIES.map((c) => '<option value="' + esc(c.code) + '">' + esc(c.label) + '</option>').join('');
+    const checkPhone = (final) => {
+        if (!PH || !local) return { ok: true, e164: '' };
+        const v = PH.check(cc ? cc.value : '62', local.value);
+        const typed = local.value.trim().length > 0;
+        if (v.ok) { phoneNote.textContent = 'We will send it to ' + v.pretty + '. Check this is right.'; phoneNote.className = 'field-hint good'; local.setCustomValidity(''); }
+        else if (final || typed) { phoneNote.textContent = v.error; phoneNote.className = 'field-hint bad'; local.setCustomValidity(final ? v.error : ''); }
+        else { phoneNote.textContent = ''; phoneNote.className = 'field-hint'; }
+        return v;
+    };
+    if (local) { local.addEventListener('blur', () => checkPhone(false)); local.addEventListener('input', () => { local.setCustomValidity(''); if (phoneNote.classList.contains('bad') || phoneNote.classList.contains('good')) checkPhone(false); }); }
+    if (cc) cc.addEventListener('change', () => { if (local.value.trim()) checkPhone(false); local.placeholder = (PH.COUNTRIES.find((c) => c.code === cc.value) || {}).example || ''; });
+
+    // Two framed plans per WhatsApp number (Simon, 5 Dec 2026): after that a person prices it. Asked before the upload;
+    // the portal checks again at intake. If the check can't answer, the upload goes ahead.
+    const allowed = (e164) => fetch('/.netlify/functions/plan-allowance', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: e164 }) })
+        .then((r) => r.json()).then((d) => !(d && d.ok && d.allowed === false)).catch(() => true);
+
     request.addEventListener('submit', (event) => {
         event.preventDefault();
+        const ph = checkPhone(true);
         if (!request.reportValidity()) return;
+        if (!ph.ok) { local.focus(); return; }
+        request.querySelector('[name="phone"]').value = ph.e164;
+        request.querySelector('[name="confirm"]').value = 'whatsapp';
         checkPlan().then((v) => {
             if (v && !v.ok) {
                 show('<strong>Your plan file can’t be used.</strong><p>' + esc(v.title) + ' See the note under the file box for what to send instead.</p>', true);
                 planInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
-            sendRequest();
+            return allowed(ph.e164).then((ok) => {
+                if (ok) { sendRequest(); return; }
+                show('<strong>You have already had two frames modelled online.</strong><p>That is the most we do automatically. For more quotes, ' +
+                    'our team prices it with you directly: call or WhatsApp <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">+62 857-3988-8885</a>.</p>', true);
+                if (window.iloTrack) window.iloTrack('plan_limit', {});
+            });
         });
     });
 
@@ -131,11 +164,14 @@
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 request.reset();
                 setRef();
-                const wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi ILO, my plan reference is ' + ref);
+                // The same words the portal's confirm link uses (frame-offer-core confirmLink): the message carries the ref.
+                const wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi ILO, please frame my plan ' + ref);
                 showPlan(null);
-                show('<strong>Thanks, your plan is in. Reference ' + esc(ref) + '.</strong><p>Your 3D frame and price will come to ' +
-                    'your WhatsApp, usually within 15 minutes during Bali business hours. Send us a quick hello so our reply ' +
-                    'reaches you straight away:</p><a class="wa-go" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 Message us on WhatsApp</a>', false);
+                if (phoneNote) { phoneNote.textContent = ''; phoneNote.className = 'field-hint'; }
+                show('<strong>One last step: confirm on WhatsApp. Reference ' + esc(ref) + '.</strong><p>We start framing your plan the moment ' +
+                    'your message reaches us. Your 3D frame and price then come back in that chat, usually within 15 minutes in Bali business hours.</p>' +
+                    '<a class="wa-go" href="' + esc(wa) + '" target="_blank" rel="noopener">✅ Confirm on WhatsApp</a>' +
+                    '<ol class="if-confirm-steps"><li>Tap the button. WhatsApp opens with your reference typed in.</li><li>Press send.</li></ol>', false);
                 if (window.iloTrack) window.iloTrack('generate_lead', { form_name: 'instant-frame' });
             })
             .catch(() => show('<strong>Sorry, that did not send.</strong><p>Please try again, or WhatsApp your plan to ' +

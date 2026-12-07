@@ -50,6 +50,14 @@
         .if-quick .enquiry-form { padding: 0; border: 0; background: none; box-shadow: none }
         .form-status a.wa-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 12px 18px; border-radius: 12px; background: #25d366; color: #052e16; font-weight: 700; text-decoration: none; min-height: 44px }
         .if-range { font-size: clamp(1.7rem, 3.2vw, 2.6rem) }
+        .if-phone-row { display: flex; gap: 8px }
+        .if-phone-row select { flex: 0 0 auto; max-width: 46%; min-height: 44px; font-size: 16px }
+        .if-phone-row input { flex: 1 1 auto; min-width: 0 }
+        .if-phone .field-hint.bad { color: #fca5a5 }
+        .if-phone .field-hint.good { color: #86efac }
+        .if-optin { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; margin-top: 10px }
+        .if-optin input { margin-top: 4px; accent-color: var(--accent); width: 18px; height: 18px; flex: none }
+        .form-status .if-confirm-steps { margin: 10px 0 0; padding-left: 20px }
         @media (max-width: 860px) { .if-grid { grid-template-columns: 1fr; gap: 32px } }
         @media (max-width: 600px) {
             .if-lines, .if-lines tbody, .if-lines tr, .if-lines td { display: block }
@@ -59,7 +67,8 @@
         }
     </style>
     <script src="/plan-check.js?v=1" defer></script>
-    <script src="/instant-frame.js?v=4" defer></script>
+    <script src="/phone-check.js?v=1" defer></script>
+    <script src="/instant-frame.js?v=5" defer></script>
     <script src="/analytics.js?v=1" defer></script>
 </head>
 
@@ -118,17 +127,27 @@
                         <input type="hidden" name="design_deposit">
                         <input type="hidden" name="price_list_date">
                         <input type="hidden" name="ref">
+                        <input type="hidden" name="confirm">
                         <h3>Get my 3D frame and price</h3>
-                        <p class="form-help">We send your model and price to your WhatsApp. Fields marked * are
+                        <p class="form-help">We send your model and price to your WhatsApp, once you confirm your number there. Fields marked * are
                             required.</p>
                         <div class="form-grid">
                             <label for="rq-name">Your name *<input id="rq-name" name="name" autocomplete="name"
                                     required maxlength="100"></label>
                             <label for="rq-email">Email<input id="rq-email" name="email" type="email"
                                     autocomplete="email" maxlength="200"></label>
-                            <label for="rq-phone">WhatsApp number *<input id="rq-phone" name="phone" type="tel"
-                                    autocomplete="tel" inputmode="tel" required maxlength="30"
-                                    placeholder="+62 …"></label>
+                            <div class="full if-phone">
+                                <label for="rq-phone-local">WhatsApp number *</label>
+                                <div class="if-phone-row">
+                                    <select id="rq-cc" aria-label="Country code"></select>
+                                    <input id="rq-phone-local" name="phone_typed" type="tel" autocomplete="tel-national" inputmode="tel" required
+                                        maxlength="30" placeholder="812 3456 7890" aria-describedby="rq-phone-check">
+                                </div>
+                                <input type="hidden" name="phone">
+                                <span id="rq-phone-check" class="field-hint" role="status"></span>
+                                <label class="if-optin"><input type="checkbox" name="whatsapp_ok" value="yes" required> Send my 3D frame
+                                    and price to this WhatsApp number. *</label>
+                            </div>
                             <label for="rq-location">Site location *<input id="rq-location" name="location"
                                     placeholder="Town / island" required maxlength="150"></label>
                             <fieldset class="full if-field" style="border:0;padding:0;margin:0">
