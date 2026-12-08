@@ -276,47 +276,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
-    // 10. BUILD & PRICE CONFIGURATOR
-    // Sell rates (IDR/m²) derived from ILO's Bali rate
-    // database (Apr 2026): coded DB takeoff for a
-    // representative build + 5% contingency + standard
-    // margin, cross-checked against the client guidance
-    // band of Rp 7–11M/m² for full-build villas.
+    // 10. PRICE PER m² (pathway 1 of 3)
+    // Priced live by the ILO portal from the master price book, through the
+    // instant-price Netlify function (the same source as /instant-frame), so
+    // the homepage can never drift below the real frame price or the 40%
+    // margin floor. Frame only. No full-build (shell / turnkey) prices are
+    // published: those are quoted by arrangement (directors' rule, Dec 2026).
+    // Do not put a rate table back in this file.
     // ==========================================
     const cfgArea = document.getElementById('cfgArea');
-    const cfgFloors = document.getElementById('cfgFloors');
-    if (cfgArea && cfgFloors) {
-        const RATES = {
-            villa: { structure: 2500000, shell: 4300000, turnkey: 7200000, premium: 10500000 },
-            townhouse: { structure: 2300000, shell: 4000000, turnkey: 6800000, premium: 9500000 },
-            commercial: { structure: 1900000, shell: 2800000, turnkey: 4500000, premium: 6000000 },
+    if (cfgArea) {
+        const TYPE = { kit: 'Steel frame kit', delivered: 'Steel frame kit, delivered', installed: 'Steel frame, installed' };
+        const DESC = {
+            kit: 'Engineered LGS frame with design and fixings, collected from our factory.',
+            delivered: 'Engineered LGS frame with design, fixings and trucking to your site.',
+            installed: 'Engineered LGS frame with design, fixings, trucking and installation by our crew.',
         };
-        const TIER_DESC = {
-            structure: 'Engineered LGS frame, floor cassettes, roof structure & sheeting on your foundations.',
-            shell: 'Weather-tight lockup: frame, ILO envelope system, roofing, doors & windows.',
-            turnkey: 'Complete build: frame, envelope, interiors, MEP, tiling — move-in ready.',
-            premium: 'Turnkey with premium finishes: stone, timber cladding, upgraded sanitary & joinery.',
-        };
-        const TYPE_LABEL = { villa: 'Villa', townhouse: 'Townhouse', commercial: 'Commercial building' };
-        const TIER_LABEL = { structure: 'Frame & Roof', shell: 'Lockup Shell', turnkey: 'Turnkey', premium: 'Turnkey Premium' };
         const FX = { USD: 16300, AUD: 10700 }; // indicative
-        const SPREAD = 0.12;
-
-        let type = 'villa', tier = 'turnkey';
-        // Default the price currency to the visitor's locale so the headline
-        // number is readable on first paint (added 2026-07-13): Indonesian
-        // visitors see IDR, Australia/NZ see AUD, everyone else sees USD.
+        const state = { storeys: '1', roof: 'gable', scope: 'installed', region: 'Bali' };
         const _lang = (navigator.language || '').toLowerCase();
         let currency = _lang.startsWith('id') ? 'IDR'
             : (_lang === 'en-au' || _lang === 'en-nz') ? 'AUD'
             : 'USD';
 
         const areaVal = document.getElementById('cfgAreaVal');
-        const floorsVal = document.getElementById('cfgFloorsVal');
         const amountEl = document.getElementById('cfgAmount');
         const amountSubEl = document.getElementById('cfgAmountSub');
-        const tierDescEl = document.getElementById('cfgTierDesc');
-        const timeEl = document.getElementById('cfgTime');
+        const descEl = document.getElementById('cfgTierDesc');
+        const perM2El = document.getElementById('cfgPerM2');
         const steelEl = document.getElementById('cfgSteel');
         const waBtn = document.getElementById('cfgWhatsApp');
         const configField = document.getElementById('cfgConfigField');
@@ -328,16 +315,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     wrap.querySelectorAll('.seg').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     onPick(btn.dataset.val);
-                    update();
                 });
             });
         };
-        segInit('cfgType', v => { type = v; });
-        segInit('cfgTier', v => { tier = v; });
-        segInit('cfgCurrency', v => { currency = v; });
-
-        // Reflect the locale-detected default in the currency toggle UI so the
-        // active button matches the number shown.
+        segInit('cfgFloors', v => { state.storeys = v; schedule(); });
+        segInit('cfgRoof', v => { state.roof = v; schedule(); });
+        segInit('cfgScope', v => { state.scope = v; schedule(); });
+        segInit('cfgRegion', v => { state.region = v; schedule(); });
+        segInit('cfgCurrency', v => { currency = v; render(); });
         document.querySelectorAll('#cfgCurrency .seg').forEach(b =>
             b.classList.toggle('active', b.dataset.val === currency));
 
@@ -345,56 +330,85 @@ document.addEventListener('DOMContentLoaded', () => {
             if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + ' Miliar';
             return Math.round(n / 1e6) + ' Juta';
         };
+        const fmtIn = (cur, n) => {
+            if (cur === 'IDR') return n >= 1e6 ? 'Rp ' + (n / 1e6).toFixed(1) + ' Jt' : 'Rp ' + Math.round(n / 1e3) + 'k';
+            const sym = cur === 'USD' ? '$' : 'A$';
+            return sym + Math.round(n / FX[cur]).toLocaleString('en-US');
+        };
         const fmtRangeIn = (cur, lo, hi) => {
             if (cur === 'IDR') return 'Rp ' + fmtIDR(lo) + ' – ' + fmtIDR(hi);
             const sym = cur === 'USD' ? '$' : 'A$';
             const k = (n) => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : Math.round(n / 1e3) + 'k';
             return sym + k(lo / FX[cur]) + ' – ' + sym + k(hi / FX[cur]);
         };
-        const fmtRange = (lo, hi) => fmtRangeIn(currency, lo, hi);
 
-        function update() {
+        let last = null;       // { area, input, data }
+        let seq = 0;
+        const cache = new Map();
+        let timer = null;
+
+        function render() {
             const area = parseInt(cfgArea.value);
-            const floors = parseInt(cfgFloors.value);
-            const total = area; // slider = total floor area
             if (areaVal) areaVal.textContent = area + ' m²';
-            if (floorsVal) floorsVal.textContent = floors + (floors === 1 ? ' Floor' : ' Floors');
-
-            const rate = RATES[type][tier];
-            const mid = total * rate;
-            const lo = mid * (1 - SPREAD), hi = mid * (1 + SPREAD);
-            if (amountEl) amountEl.textContent = fmtRange(lo, hi);
-            // Show the other currency beneath: Rp keeps the local-price
-            // transparency signal for foreign viewers, A$ for IDR viewers.
+            if (descEl) descEl.textContent = DESC[state.scope];
+            if (!last || !last.data) return;
+            const { data, input } = last;
+            const lo = data.total.lo, hi = data.total.hi;
+            if (amountEl) amountEl.textContent = fmtRangeIn(currency, lo, hi);
             if (amountSubEl) amountSubEl.textContent = '≈ ' + fmtRangeIn(currency === 'IDR' ? 'AUD' : 'IDR', lo, hi);
-            if (tierDescEl) tierDescEl.textContent = TIER_DESC[tier];
-
-            // Timeline: ILO build-time estimate for the chosen stage and size
-            const tierSpeed = { structure: 80, shell: 55, turnkey: 40, premium: 36 };
-            const baseWeeks = { structure: 3, shell: 5, turnkey: 7, premium: 8 };
-            const speedFactor = type === 'commercial' ? 1.25 : 1;
-            const lgsWeeks = Math.ceil(baseWeeks[tier] + total / (tierSpeed[tier] * speedFactor));
-            if (timeEl) timeEl.textContent = '~' + lgsWeeks + ' wks';
-
-            // Frame steel ~10 kg/m² of floor area
-            const tonnes = (total * 10) / 1000;
-            if (steelEl) steelEl.textContent = '~' + (tonnes < 10 ? tonnes.toFixed(1) : Math.round(tonnes)) + ' t';
-
-            const priceStr = fmtRange(lo, hi) + (currency === 'IDR' ? '' : ' (≈ ' + fmtRangeIn('IDR', lo, hi) + ')');
-            const summary = TIER_LABEL[tier] + ' ' + TYPE_LABEL[type].toLowerCase() + ', ' + area + ' m² over ' +
-                floors + (floors === 1 ? ' floor' : ' floors') + ' ≈ ' + priceStr +
-                ' (~' + lgsWeeks + ' weeks)';
+            if (perM2El) perM2El.textContent = fmtIn(currency, lo / input.floorM2) + '–' + fmtIn(currency, hi / input.floorM2).replace(/^(Rp |A?\$)/, '');
+            const t = data.kg.mid / 1000;
+            if (steelEl) steelEl.textContent = '~' + (t < 10 ? t.toFixed(1) : Math.round(t)) + ' t';
+            const priceStr = fmtRangeIn(currency, lo, hi) + (currency === 'IDR' ? '' : ' (≈ ' + fmtRangeIn('IDR', lo, hi) + ')');
+            const summary = TYPE[input.scope] + ', ' + input.floorM2 + ' m² over ' + input.storeys +
+                (input.storeys === 1 ? ' storey' : ' storeys') + ', ' + input.roof + ' roof, ' + input.region +
+                ' ≈ ' + priceStr + (data.priceListDate ? ' (price list ' + data.priceListDate + ')' : '');
             if (configField) configField.value = summary;
             if (waBtn) {
                 waBtn.href = 'https://wa.me/6285739888885?text=' + encodeURIComponent(
-                    'Hi ILO, I configured a build on the ILO website:\n\n' + summary +
-                    '\n\nPlease send me an exact quote.');
+                    'Hi ILO, I priced a steel frame on the ILO website:\n\n' + summary +
+                    '\n\nCan you help me with the next step?');
             }
         }
 
-        cfgArea.addEventListener('input', update);
-        cfgFloors.addEventListener('input', update);
-        update();
+        function offline(msg) {
+            last = null;
+            if (amountEl) amountEl.textContent = 'Send us your plans';
+            if (amountSubEl) amountSubEl.textContent = msg || 'Live pricing is offline right now. We price plans by hand within one working day.';
+            if (perM2El) perM2El.textContent = '–';
+            if (steelEl) steelEl.textContent = '–';
+            if (configField) configField.value = '';
+            if (waBtn) waBtn.href = 'https://wa.me/6285739888885?text=' + encodeURIComponent('Hi ILO, I would like a price for a steel frame.');
+        }
+
+        function fetchPrice() {
+            const input = { floorM2: parseInt(cfgArea.value), storeys: parseInt(state.storeys), roof: state.roof, gauge: '0.95', scope: state.scope, region: state.region };
+            const key = JSON.stringify(input);
+            if (cache.has(key)) { last = { input, data: cache.get(key) }; render(); return; }
+            const mine = ++seq;
+            if (amountEl) amountEl.style.opacity = '0.5';
+            fetch('/.netlify/functions/instant-price', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: key })
+                .then(res => res.json())
+                .then(data => {
+                    if (mine !== seq) return;
+                    if (!data || !data.ok) { offline(data && data.error); return; }
+                    cache.set(key, data);
+                    last = { input, data };
+                    render();
+                    if (window.iloTrack) window.iloTrack('m2_price', { floor_m2: input.floorM2, storeys: input.storeys, scope: input.scope });
+                })
+                .catch(() => { if (mine === seq) offline(); })
+                .finally(() => { if (mine === seq && amountEl) amountEl.style.opacity = ''; });
+        }
+
+        function schedule() {
+            render();
+            clearTimeout(timer);
+            timer = setTimeout(fetchPrice, 350);
+        }
+
+        cfgArea.addEventListener('input', schedule);
+        schedule();
 
         // "Email me this estimate" capture
         const cfgEmailForm = document.getElementById('cfgEmailForm');

@@ -2470,6 +2470,22 @@ section {
   font-size: 0.75rem; color: var(--color-text-muted); margin-top: 6px;
 }
 
+/* Three pricing pathways above the m² price (Dec 2026) */
+.pathways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+.pathway {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px;
+  background: var(--color-bg-primary); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); color: var(--color-text-secondary); text-decoration: none;
+  font-size: 0.88rem; transition: border-color var(--transition-fast);
+}
+.pathway strong { color: var(--color-text-primary); font-size: 1rem; }
+.pathway:hover, .pathway.active { border-color: var(--color-border-hover); }
+.pathway-num {
+  width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--color-accent-gradient); color: var(--color-text-inverse); font-weight: 700; font-size: 0.85rem;
+}
+@media (max-width: 760px) { .pathways { grid-template-columns: 1fr; } }
+
 .seg-control {
   display: flex; gap: 6px;
   background: var(--color-bg-primary);

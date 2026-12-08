@@ -16,7 +16,7 @@ Public marketing site for **Infinity Living Options (ILO)** — a prefab modular
   ```bash
   netlify deploy --prod --no-build --dir .
   ```
-  Plain `netlify deploy` tries to auto-run a build and fails with an npm error (there is no build). No Git/CI connection — every change is a manual redeploy.
+  Plain `netlify deploy` tries to auto-run a build and fails with an npm error (there is no build). Update Dec 2026: the site is now Git-linked; merging to `main` deploys www.ilo.net.au (verified 6 Dec with PR 5). The CLI command is only a fallback.
 - **Local source:** `C:\Users\simon\Desktop\🟧 DEV & TOOLS\antigravity\ilo-website`
 
 ## Domain / DNS (cutover complete 2026-06-13)
@@ -33,7 +33,7 @@ Public marketing site for **Infinity Living Options (ILO)** — a prefab modular
 
 ## Key features
 - **3D hero** (`hero3d.js`): three.js (v0.160 from jsdelivr CDN) instanced LGS villa frame that self-assembles with week-by-week HUD captions; drag-to-rotate; falls back to the hero video if WebGL fails. `?built=1` skips the animation to the finished frame (for screenshots).
-- **Build & Price configurator** (`main.js` §10): building type × build stage × area × floors × currency → live IDR/USD/AUD estimate + WhatsApp prefill + email capture. Sell rates derived from ILO's Bali rate database (`C:\Users\simon\Downloads\ID_BALI_ILO_cost_database.xlsx`, Apr 2026) and the official client guidance band (frame from ~Rp 2.5M/m², shell ~4M, turnkey 7–11M/m²). If the DB changes, re-derive the `RATES` table in main.js. Keep public per-m² claims consistent across configurator, `knowledge-base.html`, and `llms.txt`.
+- **Frame price per m²** (`main.js` §10, `#configurator`, Dec 2026): area × storeys × roof × package (kit/delivered/installed) × region × currency, priced LIVE through `netlify/functions/instant-price.mjs` → portal `/api/connect/frame/estimate` (master price book, website price level, 40% floor). Same source as `/instant-frame`. No rate table in this repo and no published per-m² numbers anywhere (they drift and undercut the anchor). Frame only: no shell/turnkey prices are published (full builds by arrangement, directors' rule). Three pathways shown above it: 1 price per m², 2 send plans (Instant Frame → 3D model + detailed estimate), 3 engineering → final price.
 - **Forms (Netlify Forms, 6):** `contact`, `lead-inline`, `guide-download`, `exit-consultation`, `newsletter`, `configurator-lead`. Each has `data-netlify="true"` + hidden `form-name` + `bot-field` honeypot; `main.js` AJAX-POSTs to `/`. Submissions land in the Netlify dashboard per form name. (Form detection had to be enabled once on this site; if forms stop registering, re-enable detection and redeploy.)
 
 ## Real media sources (authentic > stock)
