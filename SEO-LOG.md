@@ -220,3 +220,7 @@ Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or 
 2026-12-08: Backlog item 14(b) done. Older-page pass: added in-body links to the three least-linked articles (prefab-frames, renovation/extension, wet-season) from related older articles. No new facts, no new numbers.
 Files: article-prefab-vs-modular-lgs-bali.html, article-two-storey-steel-frame-villa-bali.html, article-build-timeline.html, SEO-LOG.md
 Next: backlog item 14(a) (new article on a topic buyers or builders search for).
+
+2026-12-09: Backlog item 14(a) done. New glossary article "Steel Frame Building Terms Explained" (about 1,000 words) with FAQ and FAQPage schema; linked from articles.html; added to sitemap and llms.txt. Gap found: no page defined stud, track, lockup, turnkey or hybrid in one place. Only facts already on the site; no prices. Note: branch already contains main, so no rebase was needed.
+Files: article-steel-frame-glossary-bali.html, articles.html, sitemap.xml, llms.txt, SEO-LOG.md
+Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or index.html).
