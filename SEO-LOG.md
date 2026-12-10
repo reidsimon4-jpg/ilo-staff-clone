@@ -224,3 +224,7 @@ Next: backlog item 14(a) (new article on a topic buyers or builders search for).
 2026-12-09: Backlog item 14(a) done. New glossary article "Steel Frame Building Terms Explained" (about 1,000 words) with FAQ and FAQPage schema; linked from articles.html; added to sitemap and llms.txt. Gap found: no page defined stud, track, lockup, turnkey or hybrid in one place. Only facts already on the site; no prices. Note: branch already contains main, so no rebase was needed.
 Files: article-steel-frame-glossary-bali.html, articles.html, sitemap.xml, llms.txt, SEO-LOG.md
 Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or index.html).
+
+2026-12-10: Backlog item 14(b) done. Older-page pass: the glossary article had only one link in (articles page) and the prefab article two. Added in-body links to the glossary from five articles (villa cost, frame kit package, hybrid steel, earthquake, tropical durability) and to the prefab article from two (hillside, commercial). No new facts, no new numbers. Note: the run again started from a stale local branch and redid item 1; discarded (reset to origin/seo-improvements).
+Files: article-villa-cost-bali.html, article-frame-kit-package.html, article-hybrid-steel-lgs-bali.html, article-earthquake-bali.html, article-tropical-durability.html, article-hillside-clifftop-steel-frame-bali.html, article-commercial-hospitality-bali.html, sitemap.xml, SEO-LOG.md
+Next: backlog item 14(a) (new article on a topic buyers or builders search for).
