@@ -232,3 +232,7 @@ Next: backlog item 14(a) (new article on a topic buyers or builders search for).
 2026-12-11: Backlog item 14(a) done. New article "From Floor Plan to Steel Frame Price in Bali" (about 900 words) with FAQ and FAQPage schema; linked from articles.html and the glossary article; added to sitemap and llms.txt. Gap found: nothing explained how Instant Frame turns a plan into a price. Only facts from the Instant Frame page; no prices. Note: the run again started from a stale local branch and redid item 1; discarded (reset to origin/seo-improvements).
 Files: article-floor-plan-to-frame-price-bali.html, articles.html, article-steel-frame-glossary-bali.html, sitemap.xml, llms.txt, SEO-LOG.md
 Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or instant-frame.html internal links).
+
+2026-12-12: Backlog item 14(b) done. Older-page pass on /instant-frame: the page had no article links. Added a Further Reading section with six in-body links (floor plan to price, frame kit package, frame delivery, glossary, foundations, villa cost). No new facts, no new numbers; form and script untouched.
+Files: instant-frame.html, SEO-LOG.md
+Next: backlog item 14(a) (new article on a topic buyers or builders search for).
