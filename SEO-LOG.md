@@ -236,3 +236,7 @@ Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or 
 2026-12-12: Backlog item 14(b) done. Older-page pass on /instant-frame: the page had no article links. Added a Further Reading section with six in-body links (floor plan to price, frame kit package, frame delivery, glossary, foundations, villa cost). No new facts, no new numbers; form and script untouched.
 Files: instant-frame.html, SEO-LOG.md
 Next: backlog item 14(a) (new article on a topic buyers or builders search for).
+
+2026-12-13: Backlog item 14(a) done. New article "Steel Frame Villa Myths: What Bali Buyers Get Wrong" (about 900 words) with FAQ and FAQPage schema; linked from articles.html; added to sitemap and llms.txt. Gap found: buyers search "does a steel frame rust / run hot / sound noisy", and no single page answered all the myths. Only facts already on the site; links to six related articles. Note: the run again started from a stale local branch and redid item 1; discarded (reset to origin/seo-improvements). Existing "simon" matches remain in instant-frame.js and phone-check.js (not touched).
+Files: article-steel-frame-myths-bali.html, articles.html, sitemap.xml, llms.txt, SEO-LOG.md
+Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or index.html).
