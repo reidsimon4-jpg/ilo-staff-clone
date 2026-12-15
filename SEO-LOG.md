@@ -244,3 +244,7 @@ Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or 
 2026-12-14: Backlog item 14(b) done. Older-page pass on /about: Related Reading had four article links; added four more (steel vs timber, rental villa investors, earthquake, wiring and plumbing). No new facts, no new numbers. Note: the run again started from a stale local branch (main) and redid item 1; discarded and switched to origin/seo-improvements. Existing "simon" matches remain in instant-frame.js and phone-check.js (not touched).
 Files: about.html, SEO-LOG.md
 Next: backlog item 14(a) (new article on a topic buyers or builders search for).
+
+2026-12-15: Backlog item 14(a) done. New article "Cladding a Steel Frame Villa in Bali: GRC, Render and Stone" (about 1,000 words) with FAQ and FAQPage schema; linked from articles.html, the glossary and the steel vs timber article; added to sitemap and llms.txt. Gap found: nothing explained wall finishes on a steel frame. Only facts already on the site; no prices. Note: branch already contains main. Flag: about 25 pages still quote Rp price tiers although main now says price is live from the portal; needs Simon's decision.
+Files: article-cladding-steel-frame-villa-bali.html, articles.html, article-steel-frame-glossary-bali.html, article-steel-vs-timber-bali.html, sitemap.xml, llms.txt, SEO-LOG.md
+Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or index.html).
