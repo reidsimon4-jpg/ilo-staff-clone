@@ -280,18 +280,30 @@ document.addEventListener('DOMContentLoaded', () => {
     // Priced live by the ILO portal from the master price book, through the
     // instant-price Netlify function (the same source as /instant-frame), so
     // the homepage can never drift below the real frame price or the 40%
-    // margin floor. Frame only. No full-build (shell / turnkey) prices are
-    // published: those are quoted by arrangement (directors' rule, Dec 2026).
-    // Do not put a rate table back in this file.
+    // margin floor. Do not put a frame rate table back in this file.
+    // TURNKEY is the one exception: a fixed full-build guide band of
+    // Rp 12–14 Juta per m² of floor (Simon, 18 Dec 2026). It replaced the old
+    // 4.5–7.2M/m² turnkey rates that undersold full builds below frame cost.
+    // The frame is still fetched live so the steel tonnage shows, and the
+    // turnkey low end is never allowed under the live installed-frame high end.
     // ==========================================
     const cfgArea = document.getElementById('cfgArea');
     if (cfgArea) {
-        const TYPE = { kit: 'Steel frame kit', delivered: 'Steel frame kit, delivered', installed: 'Steel frame, installed' };
+        const TURNKEY_PER_M2 = { lo: 12000000, hi: 14000000 }; // IDR per m² of floor, full build
+        const TYPE = { kit: 'Steel frame kit', delivered: 'Steel frame kit, delivered', installed: 'Steel frame, installed', turnkey: 'Turnkey build' };
         const DESC = {
             kit: 'Engineered LGS frame with design and fixings, collected from our factory.',
             delivered: 'Engineered LGS frame with design, fixings and trucking to your site.',
             installed: 'Engineered LGS frame with design, fixings, trucking and installation by our crew.',
+            turnkey: 'Complete build: foundations, steel frame, envelope, roofing, windows, MEP, tiling and finishes. Move-in ready.',
         };
+        const LABEL = { frame: 'Steel frame, indicative', turnkey: 'Turnkey build, indicative' };
+        const DISCLAIMER = {
+            frame: '* Indicative range, not a quote. Steel frame only (structure and roof frame): foundations, cladding, roofing, windows and finishes are not included. Priced live from our current price book; your real frame is priced from your plans, and the final price follows engineering. Pick Turnkey for a full-build guide range. USD/AUD at indicative rates.',
+            turnkey: '* Indicative guide only, not a quote. Turnkey is a typical full-build range per m² of floor for a standard specification. Land, permits (PBG), pools, landscaping, retaining walls, furniture and PPN are not included. Your price is set from your plans and specification. USD/AUD at indicative rates.',
+        };
+        const labelEl = document.getElementById('cfgResultLabel');
+        const disclaimerEl = document.getElementById('cfgDisclaimer');
         const FX = { USD: 16300, AUD: 10700 }; // indicative
         const state = { storeys: '1', roof: 'gable', scope: 'installed', region: 'Bali' };
         const _lang = (navigator.language || '').toLowerCase();
@@ -351,27 +363,39 @@ document.addEventListener('DOMContentLoaded', () => {
             const area = parseInt(cfgArea.value);
             if (areaVal) areaVal.textContent = area + ' m²';
             if (descEl) descEl.textContent = DESC[state.scope];
-            if (!last || !last.data) return;
+            const turnkey = state.scope === 'turnkey';
+            if (labelEl) labelEl.textContent = LABEL[turnkey ? 'turnkey' : 'frame'];
+            if (disclaimerEl) disclaimerEl.textContent = DISCLAIMER[turnkey ? 'turnkey' : 'frame'];
+            if (!last || !(last.data || last.input.turnkey)) return;
             const { data, input } = last;
-            const lo = data.total.lo, hi = data.total.hi;
+            let lo, hi;
+            if (input.turnkey) {
+                // Fixed guide band, floored at the live installed-frame price so it can never undersell.
+                const frameHi = data ? data.total.hi : 0;
+                lo = Math.max(TURNKEY_PER_M2.lo * input.floorM2, frameHi);
+                hi = Math.max(TURNKEY_PER_M2.hi * input.floorM2, lo);
+            } else {
+                lo = data.total.lo; hi = data.total.hi;
+            }
             if (amountEl) amountEl.textContent = fmtRangeIn(currency, lo, hi);
             if (amountSubEl) amountSubEl.textContent = '≈ ' + fmtRangeIn(currency === 'IDR' ? 'AUD' : 'IDR', lo, hi);
             if (perM2El) perM2El.textContent = fmtIn(currency, lo / input.floorM2) + '–' + fmtIn(currency, hi / input.floorM2).replace(/^(Rp |A?\$)/, '');
-            const t = data.kg.mid / 1000;
-            if (steelEl) steelEl.textContent = '~' + (t < 10 ? t.toFixed(1) : Math.round(t)) + ' t';
+            const t = data ? data.kg.mid / 1000 : null;
+            if (steelEl) steelEl.textContent = t == null ? '–' : '~' + (t < 10 ? t.toFixed(1) : Math.round(t)) + ' t';
             const priceStr = fmtRangeIn(currency, lo, hi) + (currency === 'IDR' ? '' : ' (≈ ' + fmtRangeIn('IDR', lo, hi) + ')');
-            const summary = TYPE[input.scope] + ', ' + input.floorM2 + ' m² over ' + input.storeys +
+            const summary = TYPE[input.turnkey ? 'turnkey' : input.scope] + ', ' + input.floorM2 + ' m² over ' + input.storeys +
                 (input.storeys === 1 ? ' storey' : ' storeys') + ', ' + input.roof + ' roof, ' + input.region +
-                ' ≈ ' + priceStr + (data.priceListDate ? ' (price list ' + data.priceListDate + ')' : '');
+                ' ≈ ' + priceStr + (data && data.priceListDate && !input.turnkey ? ' (price list ' + data.priceListDate + ')' : '');
             if (configField) configField.value = summary;
             if (waBtn) {
                 waBtn.href = 'https://wa.me/6285739888885?text=' + encodeURIComponent(
-                    'Hi ILO, I priced a steel frame on the ILO website:\n\n' + summary +
+                    'Hi ILO, I priced ' + (input.turnkey ? 'a turnkey build' : 'a steel frame') + ' on the ILO website:\n\n' + summary +
                     '\n\nCan you help me with the next step?');
             }
         }
 
-        function offline(msg) {
+        function offline(msg, input) {
+            if (input && input.turnkey) { last = { input, data: null }; render(); return; } // band needs no live price
             last = null;
             if (amountEl) amountEl.textContent = 'Send us your plans';
             if (amountSubEl) amountSubEl.textContent = msg || 'Live pricing is offline right now. We price plans by hand within one working day.';
@@ -382,8 +406,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function fetchPrice() {
-            const input = { floorM2: parseInt(cfgArea.value), storeys: parseInt(state.storeys), roof: state.roof, gauge: '0.95', scope: state.scope, region: state.region };
-            const key = JSON.stringify(input);
+            const turnkey = state.scope === 'turnkey';
+            // Turnkey still prices the installed frame live (steel tonnage + floor for the band).
+            const req = { floorM2: parseInt(cfgArea.value), storeys: parseInt(state.storeys), roof: state.roof, gauge: '0.95', scope: turnkey ? 'installed' : state.scope, region: state.region };
+            const key = JSON.stringify(req);
+            const input = Object.assign({}, req, { turnkey });
             if (cache.has(key)) { last = { input, data: cache.get(key) }; render(); return; }
             const mine = ++seq;
             if (amountEl) amountEl.style.opacity = '0.5';
@@ -391,13 +418,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 .then(res => res.json())
                 .then(data => {
                     if (mine !== seq) return;
-                    if (!data || !data.ok) { offline(data && data.error); return; }
+                    if (!data || !data.ok) { offline(data && data.error, input); return; }
                     cache.set(key, data);
                     last = { input, data };
                     render();
-                    if (window.iloTrack) window.iloTrack('m2_price', { floor_m2: input.floorM2, storeys: input.storeys, scope: input.scope });
+                    if (window.iloTrack) window.iloTrack('m2_price', { floor_m2: input.floorM2, storeys: input.storeys, scope: turnkey ? 'turnkey' : input.scope });
                 })
-                .catch(() => { if (mine === seq) offline(); })
+                .catch(() => { if (mine === seq) offline(undefined, input); })
                 .finally(() => { if (mine === seq && amountEl) amountEl.style.opacity = ''; });
         }
 

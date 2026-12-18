@@ -453,7 +453,7 @@
     <!-- ===================== BUILD & PRICE CONFIGURATOR ===================== -->
     <!-- Price per m² (pathway 1 of 3). Priced live by the ILO portal from the master price book
          (same source as /instant-frame), never from a table in this file. Frame only: ILO does not
-         publish full-build (shell / turnkey) prices; those are quoted by arrangement. -->
+         publish shell prices. Turnkey shows a fixed guide band per m² of floor (TURNKEY_PER_M2 in main.js). -->
     <section id="configurator" aria-label="LGS frame price per square metre" class="holographic">
         <span id="calculator" style="position:relative;top:-80px;"></span>
         <div class="container">
@@ -518,6 +518,7 @@
                             <button class="seg" data-val="kit">Kit</button>
                             <button class="seg" data-val="delivered">Delivered</button>
                             <button class="seg active" data-val="installed">Installed</button>
+                            <button class="seg" data-val="turnkey">Turnkey</button>
                         </div>
                     </div>
 
@@ -541,7 +542,7 @@
                 </div>
 
                 <div class="config-result">
-                    <p class="config-result-label">Steel frame, indicative</p>
+                    <p class="config-result-label" id="cfgResultLabel">Steel frame, indicative</p>
                     <div class="result-amount" id="cfgAmount">Pricing…</div>
                     <div class="result-amount-sub" id="cfgAmountSub" style="font-size:0.55em;opacity:0.72;font-weight:600;margin-top:2px;"></div>
                     <p class="config-tier-desc" id="cfgTierDesc">Engineered LGS frame with design, fixings, trucking and
@@ -573,10 +574,10 @@
                         <button type="submit" class="btn btn-secondary">Send</button>
                     </form>
 
-                    <p class="config-disclaimer">* Indicative range, not a quote. Steel frame only (structure and
+                    <p class="config-disclaimer" id="cfgDisclaimer">* Indicative range, not a quote. Steel frame only (structure and
                         roof frame): foundations, cladding, roofing, windows and finishes are not included. Priced live
                         from our current price book; your real frame is priced from your plans, and the final price
-                        follows engineering. Full builds (shell or turnkey) are quoted by arrangement only.
+                        follows engineering. Pick Turnkey for a full-build guide range.
                         USD/AUD at indicative rates.</p>
                 </div>
             </div>
