@@ -260,3 +260,7 @@ Next: backlog item 14(b) (improvement pass on an older page, e.g. links.html or 
 2026-12-18: Backlog item 14(b) done. Older-page pass: the myths article had only one link in (articles page). Added a Related reading link to it from four articles (tropical durability, LGS vs block, maintenance, fire safety). No new facts, no new numbers. Note: the run again started from a stale local main and redid item 1; discarded and used origin/seo-improvements. Existing "simon" matches remain in instant-frame.js and phone-check.js (not touched).
 Files: article-tropical-durability.html, article-lgs-vs-traditional.html, article-maintenance-steel-frame-villa-bali.html, article-fire-safety-steel-frame-bali.html, sitemap.xml, SEO-LOG.md
 Next: backlog item 14(a) (new article on a topic buyers or builders search for).
+
+2026-12-19: Backlog item 14(a) done. New article "How to Inspect a Steel Frame Villa Before Cladding" (about 890 words) with FAQ and FAQPage schema; linked from articles.html, build-timeline and maintenance articles; added to sitemap and llms.txt.
+Files: article-inspect-steel-frame-villa-bali.html, articles.html, article-build-timeline.html, article-maintenance-steel-frame-villa-bali.html, sitemap.xml, llms.txt, SEO-LOG.md
+Next: backlog item 14(b) (older-page improvement pass).
