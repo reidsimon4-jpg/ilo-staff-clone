@@ -264,3 +264,7 @@ Next: backlog item 14(a) (new article on a topic buyers or builders search for).
 2026-12-19: Backlog item 14(a) done. New article "How to Inspect a Steel Frame Villa Before Cladding" (about 890 words) with FAQ and FAQPage schema; linked from articles.html, build-timeline and maintenance articles; added to sitemap and llms.txt.
 Files: article-inspect-steel-frame-villa-bali.html, articles.html, article-build-timeline.html, article-maintenance-steel-frame-villa-bali.html, sitemap.xml, llms.txt, SEO-LOG.md
 Next: backlog item 14(b) (older-page improvement pass).
+
+2026-12-20: Backlog item 14(b) done. Older-page pass: tightened meta descriptions on /frames, /instant-frame and /structural (all now under 160) and the /projects title (now under 60); added the new /frame-catalogue page to llms.txt and linked it from the knowledge base pricing answer. No new facts or numbers. Note: merged main into seo-improvements (a 69-commit rebase would have conflicted on every file). Rp price tiers flag from 2026-12-15 still needs Simon's decision.
+Files: frames.html, instant-frame.html, structural.html, projects.html, llms.txt, knowledge-base.html, SEO-LOG.md
+Next: backlog item 14(a) (new article on a topic buyers or builders search for).
