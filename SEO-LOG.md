@@ -268,3 +268,7 @@ Next: backlog item 14(b) (older-page improvement pass).
 2026-12-20: Backlog item 14(b) done. Older-page pass: tightened meta descriptions on /frames, /instant-frame and /structural (all now under 160) and the /projects title (now under 60); added the new /frame-catalogue page to llms.txt and linked it from the knowledge base pricing answer. No new facts or numbers. Note: merged main into seo-improvements (a 69-commit rebase would have conflicted on every file). Rp price tiers flag from 2026-12-15 still needs Simon's decision.
 Files: frames.html, instant-frame.html, structural.html, projects.html, llms.txt, knowledge-base.html, SEO-LOG.md
 Next: backlog item 14(a) (new article on a topic buyers or builders search for).
+
+2026-12-21: Backlog item 14(a) done. New article "Open-Plan Steel Frame Villas in Bali: Spans and Openings" (about 770 words) with FAQ and FAQPage schema; linked from articles.html and the walls and floors article; added to sitemap and llms.txt. Gap found: nothing covered wide openings, spans and cantilevers (a Bali page selling point). Only facts from /bali and /lgs; no prices. Note: the run again started from a stale local main; reset to origin/seo-improvements (already contains main). Search check: ilo.net.au not seen in top results for 3 queries (only an expat.com listing).
+Files: article-open-plan-steel-frame-villa-bali.html, articles.html, article-walls-floors-steel-frame-bali.html, sitemap.xml, llms.txt, SEO-LOG.md
+Next: backlog item 14(b) (older-page improvement pass).
