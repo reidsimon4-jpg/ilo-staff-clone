@@ -276,3 +276,4 @@ Next: backlog item 14(b) (older-page improvement pass).
 2026-12-22: Backlog item 14(b) done. Older-page pass: the five least-linked articles (hillside, commercial, Lombok, open-plan, renovation) had only two links in each. Added in-body links to them from the multi-villa, rental investor and roof truss articles (and to the tight-plot article). No new facts, no new numbers. Note: branch already contains main (merge reports up to date).
 Files: article-multi-villa-development-bali.html, article-rental-villa-investor-bali.html, article-steel-roof-trusses-bali.html, SEO-LOG.md
 Next: backlog item 14(a) (new article on a topic buyers or builders search for).
+Search check 2026-12-22: ilo.net.au not in the top results for "light gauge steel construction Bali", "steel frame villa builder Bali" or "konstruksi baja ringan Bali". Ranking: ecolit.id, framecretebali.com, fraym.build, indo-terra.com, ilotpropertybali.com, steelbio.id.
