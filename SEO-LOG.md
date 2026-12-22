@@ -272,3 +272,7 @@ Next: backlog item 14(a) (new article on a topic buyers or builders search for).
 2026-12-21: Backlog item 14(a) done. New article "Open-Plan Steel Frame Villas in Bali: Spans and Openings" (about 770 words) with FAQ and FAQPage schema; linked from articles.html and the walls and floors article; added to sitemap and llms.txt. Gap found: nothing covered wide openings, spans and cantilevers (a Bali page selling point). Only facts from /bali and /lgs; no prices. Note: the run again started from a stale local main; reset to origin/seo-improvements (already contains main). Search check: ilo.net.au not seen in top results for 3 queries (only an expat.com listing).
 Files: article-open-plan-steel-frame-villa-bali.html, articles.html, article-walls-floors-steel-frame-bali.html, sitemap.xml, llms.txt, SEO-LOG.md
 Next: backlog item 14(b) (older-page improvement pass).
+
+2026-12-22: Backlog item 14(b) done. Older-page pass: the five least-linked articles (hillside, commercial, Lombok, open-plan, renovation) had only two links in each. Added in-body links to them from the multi-villa, rental investor and roof truss articles (and to the tight-plot article). No new facts, no new numbers. Note: branch already contains main (merge reports up to date).
+Files: article-multi-villa-development-bali.html, article-rental-villa-investor-bali.html, article-steel-roof-trusses-bali.html, SEO-LOG.md
+Next: backlog item 14(a) (new article on a topic buyers or builders search for).
