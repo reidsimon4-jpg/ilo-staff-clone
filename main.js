@@ -277,11 +277,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ==========================================
     // 10. PRICE PER m² (pathway 1 of 3)
-    // Priced live by the ILO portal from the master price book, through the
-    // instant-price Netlify function (the same source as /instant-frame), so
-    // the homepage can never drift below the real frame price or the 40%
-    // margin floor. Frame only. No full-build (shell / turnkey) prices are
-    // published: those are quoted by arrangement (directors' rule, Dec 2026).
+    // Priced live through the instant-price Netlify function, the same source
+    // as /instant-frame. Frame only.
     // Do not put a rate table back in this file.
     // ==========================================
     const cfgArea = document.getElementById('cfgArea');
@@ -293,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
             installed: 'Engineered LGS frame with design, fixings, trucking and installation by our crew.',
         };
         const FX = { USD: 16300, AUD: 10700 }; // indicative
-        const state = { storeys: '1', roof: 'gable', scope: 'installed', region: 'Bali' };
+        const state = { storeys: '1', roof: 'gable', scope: 'installed', region: 'Bali', wallHeight: '', clearSpan: '', layout: '' };
         const _lang = (navigator.language || '').toLowerCase();
         let currency = _lang.startsWith('id') ? 'IDR'
             : (_lang === 'en-au' || _lang === 'en-nz') ? 'AUD'
@@ -322,6 +319,9 @@ document.addEventListener('DOMContentLoaded', () => {
         segInit('cfgRoof', v => { state.roof = v; schedule(); });
         segInit('cfgScope', v => { state.scope = v; schedule(); });
         segInit('cfgRegion', v => { state.region = v; schedule(); });
+        segInit('cfgHeight', v => { state.wallHeight = v; schedule(); });
+        segInit('cfgSpan', v => { state.clearSpan = v; schedule(); });
+        segInit('cfgLayout', v => { state.layout = v; schedule(); });
         segInit('cfgCurrency', v => { currency = v; render(); });
         document.querySelectorAll('#cfgCurrency .seg').forEach(b =>
             b.classList.toggle('active', b.dataset.val === currency));
@@ -357,11 +357,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (amountEl) amountEl.textContent = fmtRangeIn(currency, lo, hi);
             if (amountSubEl) amountSubEl.textContent = '≈ ' + fmtRangeIn(currency === 'IDR' ? 'AUD' : 'IDR', lo, hi);
             if (perM2El) perM2El.textContent = fmtIn(currency, lo / input.floorM2) + '–' + fmtIn(currency, hi / input.floorM2).replace(/^(Rp |A?\$)/, '');
-            const t = data.kg.mid / 1000;
-            if (steelEl) steelEl.textContent = '~' + (t < 10 ? t.toFixed(1) : Math.round(t)) + ' t';
+            const tonnes = (kg) => (kg < 10000 ? (kg / 1000).toFixed(1) : String(Math.round(kg / 1000)));
+            if (steelEl) steelEl.textContent = tonnes(data.kg.lo) + '–' + tonnes(data.kg.hi) + ' t';
+            renderWhy(data);
             const priceStr = fmtRangeIn(currency, lo, hi) + (currency === 'IDR' ? '' : ' (≈ ' + fmtRangeIn('IDR', lo, hi) + ')');
             const summary = TYPE[input.scope] + ', ' + input.floorM2 + ' m² over ' + input.storeys +
                 (input.storeys === 1 ? ' storey' : ' storeys') + ', ' + input.roof + ' roof, ' + input.region +
+                (input.wallHeight ? ', walls up to ' + input.wallHeight + ' m' : '') + (input.clearSpan ? ', clear span up to ' + input.clearSpan + ' m' : '') +
+                (input.layout ? ', ' + ({ open: 'open layout', normal: 'normal number of rooms', many: 'many rooms' })[input.layout] : '') +
                 ' ≈ ' + priceStr + (data.priceListDate ? ' (price list ' + data.priceListDate + ')' : '');
             if (configField) configField.value = summary;
             if (waBtn) {
@@ -371,8 +374,27 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        // Where the steel goes, what moves the weight, and what the price assumes. All of it comes with the price.
+        function renderWhy(data) {
+            const box = document.getElementById('cfgWhy');
+            if (!box) return;
+            const fill = (id, rows) => {
+                const list = document.getElementById(id);
+                if (!list) return;
+                list.replaceChildren(...rows.map(text => { const li = document.createElement('li'); li.textContent = text; return li; }));
+                const group = list.closest('.why-group');
+                if (group) group.hidden = !rows.length;
+            };
+            const n = (v) => Math.round(v).toLocaleString('en-US');
+            fill('cfgSplit', data ? (data.split || []).map(p => p.label + ': about ' + n(p.kg) + ' kg, ' + p.pct + '% (' + p.kgPerM2 + ' kg/m²)') : []);
+            fill('cfgDrivers', data ? (data.drivers || []).map(d => d.text) : []);
+            fill('cfgAssume', data ? (data.assumptions || []) : []);
+            box.hidden = !data;
+        }
+
         function offline(msg) {
             last = null;
+            renderWhy(null);
             if (amountEl) amountEl.textContent = 'Send us your plans';
             if (amountSubEl) amountSubEl.textContent = msg || 'Live pricing is offline right now. We price plans by hand within one working day.';
             if (perM2El) perM2El.textContent = '–';
@@ -382,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function fetchPrice() {
-            const input = { floorM2: parseInt(cfgArea.value), storeys: parseInt(state.storeys), roof: state.roof, gauge: '0.95', scope: state.scope, region: state.region };
+            const input = { floorM2: parseInt(cfgArea.value), storeys: parseInt(state.storeys), roof: state.roof, gauge: '0.95', scope: state.scope, region: state.region, wallHeight: state.wallHeight, clearSpan: state.clearSpan, layout: state.layout };
             const key = JSON.stringify(input);
             if (cache.has(key)) { last = { input, data: cache.get(key) }; render(); return; }
             const mine = ++seq;

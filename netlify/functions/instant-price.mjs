@@ -29,6 +29,10 @@ export default async (req) => {
         gauge: String((b && b.gauge) || '0.95'),
         scope: String((b && b.scope) || ''),
         region: String((b && b.region) || ''),
+        // Optional questions; empty = not answered. The portal refuses any value it has no measured weight for.
+        wallHeight: String((b && b.wallHeight) || ''),
+        clearSpan: String((b && b.clearSpan) || ''),
+        layout: String((b && b.layout) || ''),
     }
     if (!catalogue && !(input.floorM2 >= 20 && input.floorM2 <= 5000)) return json({ ok: false, error: 'Floor area must be between 20 and 5,000 m².' }, 400)
 

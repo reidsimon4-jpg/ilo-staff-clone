@@ -40,6 +40,9 @@
             gauge: fd.get('gauge') || '0.95',
             scope: fd.get('scope'),
             region: fd.get('region'),
+            wallHeight: fd.get('wallHeight') || '',
+            clearSpan: fd.get('clearSpan') || '',
+            layout: fd.get('layout') || '',
         };
         if (!(input.floorM2 >= 20 && input.floorM2 <= 5000)) { showError('Enter a floor area between 20 and 5,000 m².'); $('floorM2').focus(); return; }
 
@@ -53,6 +56,10 @@
                 if (!data || !data.ok) { showError((data && data.error) || 'Sorry, we could not price that. Please try again.'); result.hidden = true; return; }
                 $('r-range').textContent = 'Rp ' + short(data.total.lo) + ' – ' + short(data.total.hi);
                 $('r-kg').textContent = 'About ' + data.kg.lo.toLocaleString('en-US') + '–' + data.kg.hi.toLocaleString('en-US') + ' kg of C89 steel frame.';
+                const why = (data.split || []).map((p) => p.label + ': about ' + p.kg.toLocaleString('en-US') + ' kg, ' + p.pct + '% of the steel (typical)')
+                    .concat((data.drivers || []).map((d) => d.text));
+                $('r-why').innerHTML = why.map((t) => '<li>' + esc(t) + '</li>').join('');
+                $('r-why').hidden = !why.length;
                 $('r-lines').innerHTML = data.lines.map((l) =>
                     '<tr><td>' + esc(l.label) + (l.note ? '<small>' + esc(l.note) + '</small>' : '') + '</td><td class="num">' + esc(span(l.lo, l.hi)) + '</td></tr>').join('');
                 $('r-deposit').textContent = rp(data.designDeposit);
@@ -64,7 +71,9 @@
                 // Carry the numbers into the design request, so the team sees exactly what the client saw.
                 const set = (name, v) => { const el = request.querySelector('[name="' + name + '"]'); if (el) el.value = v; };
                 set('floor_m2', input.floorM2); set('storeys', input.storeys); set('roof', input.roof); set('gauge', input.gauge);
-                set('scope', input.scope); set('region', input.region); set('estimate_lo', data.total.lo); set('estimate_hi', data.total.hi);
+                set('scope', input.scope); set('region', input.region); set('estimate_lo', data.total.lo);
+                set('building_answers', [input.wallHeight && 'walls up to ' + input.wallHeight + ' m', input.clearSpan && 'clear span up to ' + input.clearSpan + ' m', input.layout && input.layout + ' layout'].filter(Boolean).join(', '));
+                set('estimate_hi', data.total.hi);
                 set('design_deposit', data.designDeposit); set('price_list_date', data.priceListDate || '');
                 if (window.iloTrack) window.iloTrack('instant_price', { floor_m2: input.floorM2, storeys: input.storeys, scope: input.scope });
                 result.scrollIntoView({ behavior: 'smooth', block: 'start' });

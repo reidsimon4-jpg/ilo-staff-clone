@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=8">
     <link rel="stylesheet" href="/frame-catalogue-files/home.css?v=1">
 
     <script type="application/ld+json">
@@ -506,7 +506,7 @@
                 <div class="config-controls">
                     <div class="config-group">
                         <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <label class="config-label" for="cfgArea">Floor Area</label>
+                            <label class="config-label" for="cfgArea">Total floor area, all storeys</label>
                             <span class="calc-value" id="cfgAreaVal">150 m²</span>
                         </div>
                         <input type="range" id="cfgArea" min="40" max="1000" value="150" step="10">
@@ -550,6 +550,37 @@
                         </div>
                     </div>
 
+                    <details class="config-more">
+                        <summary>Know more about the building? Three optional questions</summary>
+                        <div class="config-group">
+                            <label class="config-label">Wall height</label>
+                            <div class="seg-control" id="cfgHeight">
+                                <button type="button" class="seg active" data-val="">Not sure</button>
+                                <button type="button" class="seg" data-val="3.0">Up to 3 m</button>
+                                <button type="button" class="seg" data-val="3.6">3.6 m</button>
+                                <button type="button" class="seg" data-val="4.2">4.2 m</button>
+                            </div>
+                        </div>
+                        <div class="config-group">
+                            <label class="config-label">Widest space with no wall or post</label>
+                            <div class="seg-control" id="cfgSpan">
+                                <button type="button" class="seg active" data-val="">Not sure</button>
+                                <button type="button" class="seg" data-val="6">Up to 6 m</button>
+                                <button type="button" class="seg" data-val="10">10 m</button>
+                                <button type="button" class="seg" data-val="12">12 m</button>
+                            </div>
+                        </div>
+                        <div class="config-group">
+                            <label class="config-label">Layout</label>
+                            <div class="seg-control" id="cfgLayout">
+                                <button type="button" class="seg active" data-val="">Not sure</button>
+                                <button type="button" class="seg" data-val="open">Open</button>
+                                <button type="button" class="seg" data-val="normal">Normal</button>
+                                <button type="button" class="seg" data-val="many">Many rooms</button>
+                            </div>
+                        </div>
+                    </details>
+
                     <div class="config-group">
                         <label class="config-label">Currency</label>
                         <div class="seg-control" id="cfgCurrency">
@@ -574,9 +605,16 @@
                         </div>
                         <div class="config-stat">
                             <span class="config-stat-num" id="cfgSteel">–</span>
-                            <span class="config-stat-label">precision steel frame</span>
+                            <span class="config-stat-label">steel frame weight range</span>
                         </div>
                     </div>
+
+                    <details class="config-why" id="cfgWhy" hidden>
+                        <summary>What is behind this price</summary>
+                        <div class="why-group"><strong>Where the steel goes (typical)</strong><ul id="cfgSplit"></ul></div>
+                        <div class="why-group"><strong>What moves your weight</strong><ul id="cfgDrivers"></ul></div>
+                        <div class="why-group"><strong>What we assumed, and what is not included</strong><ul id="cfgAssume"></ul></div>
+                    </details>
 
                     <a href="/instant-frame" class="btn btn-primary btn-lg"
                         style="width:100%;justify-content:center;margin-top:24px;">📐 Send My Plans for a Detailed Estimate →</a>
@@ -880,7 +918,7 @@
         </div>
     </div>
 
-    <script src="main.js?v=10"></script>
+    <script src="main.js?v=11"></script>
     <script type="module" src="hero3d.js?v=3"></script>
 </body>
 
