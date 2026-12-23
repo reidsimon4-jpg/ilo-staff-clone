@@ -314,5 +314,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://www.ilo.net.au/article-electrics-plumbing-steel-frame-bali</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url><loc>https://www.ilo.net.au/frame-catalogue</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>
