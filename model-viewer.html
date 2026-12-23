@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>See Your Model in Steel | Free IFC Viewer | Infinity Structural</title>
+    <meta name="description"
+        content="Open your own IFC model in the browser and see it sketched as a light gauge steel frame. Free, no sign-up, and your file stays on your computer.">
+    <link rel="canonical" href="https://www.ilo.net.au/model-viewer">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="See Your Model in Steel | Free IFC Viewer | Infinity Structural">
+    <meta property="og:description"
+        content="Open your own IFC model in the browser and see it sketched as a light gauge steel frame. Free, no sign-up, and your file stays on your computer.">
+    <meta property="og:url" content="https://www.ilo.net.au/model-viewer">
+    <meta property="og:image" content="https://www.ilo.net.au/img-site-canggu.jpg">
+    <meta property="og:site_name" content="Infinity Living Options">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/structural.css?v=2">
+    <style>
+        #mv-drop { border: 2px dashed var(--border); border-radius: 16px; padding: 22px; margin: 22px 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
+        #mv-drop.over { border-color: var(--accent); background: rgba(56, 189, 248, .08) }
+        #mv-drop input { max-width: 100%; min-height: 44px; font-size: 16px }
+        #mv-drop label { font-weight: 600 }
+        #mv-status { min-height: 1.5em; color: var(--muted) }
+        #mv-status.bad { color: #fecaca }
+        .mv-busy #mv-status { color: var(--accent) }
+        #mv-stage[hidden] { display: none }
+        #mv-canvas { display: block; width: 100%; height: min(68vh, 640px); min-height: 320px; border: 1px solid var(--border); border-radius: 16px; background: #0b1220; touch-action: none; cursor: grab }
+        #mv-canvas:active { cursor: grabbing }
+        #mv-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+        .mv-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 }
+        .mv-bar label, .mv-bar button, #mv-sample { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 16px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font: inherit; font-weight: 500; color: inherit; background: none }
+        .mv-bar label:has(input:checked) { border-color: var(--accent); background: rgba(56, 189, 248, .12) }
+        .mv-bar label { white-space: nowrap; line-height: 1.2; margin: 0 }
+        .mv-bar input { accent-color: var(--accent); margin: 0; width: auto; min-height: 0; flex: none }
+        .mv-note { color: var(--muted); font-size: .92rem }
+    </style>
+    <script src="/sketch-frame.js?v=1" defer></script>
+    <script src="/model-viewer.js?v=1" defer></script>
+    <script src="/analytics.js?v=1" defer></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="/structural" aria-label="Infinity Structural">
+                <img src="/logo-infinity.png" width="126" height="81" alt="Infinity Living Options">
+                <span>STRUCTURAL<small>PT Infinity Living Options</small></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span
+                    aria-hidden="true">☰</span></button>
+            <nav id="navigation" aria-label="Main navigation">
+                <a href="/instant-frame">Instant Frame</a>
+                <a href="/frame-catalogue">Frame catalogue</a>
+                <a href="/structural">Frame kits</a>
+                <a href="/">Main site</a>
+                <a class="button small" href="/instant-frame#request">Send my plan ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="section" aria-labelledby="mv-title">
+            <div class="container">
+                <p class="eyebrow pill">FREE MODEL VIEWER</p>
+                <h1 id="mv-title">Open your model.<br><span>See it in steel.</span></h1>
+                <p class="lead">Choose an IFC model of your house or villa. We draw the light gauge steel frame it would
+                    have, right here in your browser. Your file is not uploaded.</p>
+                <div id="mv-drop">
+                    <label for="mv-file">Your IFC model</label>
+                    <input id="mv-file" type="file" accept=".ifc" aria-describedby="mv-status">
+                    <button id="mv-sample" type="button">Or try our sample house</button>
+                </div>
+                <p id="mv-status" role="status"></p>
+                <div id="mv-stage" hidden>
+                    <div class="mv-bar">
+                        <label><input type="radio" name="mv-show" value="both" checked> Both</label>
+                        <label><input type="radio" name="mv-show" value="frame"> Steel frame</label>
+                        <label><input type="radio" name="mv-show" value="building"> Building</label>
+                        <button id="mv-fit" type="button">Fit to view</button>
+                    </div>
+                    <canvas id="mv-canvas" tabindex="0" role="img" aria-label="3D view of your model and its steel frame. Arrow keys turn it, plus and minus zoom, 0 fits it to the view."></canvas>
+                    <p class="mv-note">Drag to turn. Right-drag, Shift-drag or two fingers to move. Scroll or pinch to zoom.</p>
+                    <p class="mv-note"><strong>This is a sketch, not a design.</strong> It shows where studs, floor trusses and roof trusses
+                        usually go. Bracing, member sizes and connections are left out, and our engineers may change the layout.</p>
+                    <a class="button" href="/instant-frame#request">Get the real frame and price ↗</a>
+                    <p class="mv-note">Send the same IFC there. We frame it in our design software and send you the 3D frame with its price.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <img src="/logo-infinity.png" alt="Infinity Living Options" width="126" height="81" loading="lazy">
+                <strong>Infinity Structural</strong>
+                <p>PT Infinity Living Options<br>Banyuwangi · Bali · Lombok</p>
+            </div>
+            <div>
+                <strong>Project enquiries</strong>
+                <p>Sales &amp; Technical Team<br><a href="mailto:structural@ilo.net.au">structural@ilo.net.au</a><br><a
+                        href="https://wa.me/6285739888885">WhatsApp +62 857-3988-8885</a></p>
+            </div>
+            <div>
+                <strong>Indicative until designed</strong>
+                <p>The instant price is a range, not a quote. The firm price comes after your frame is designed and
+                    engineered.</p>
+                <a class="plain" href="/structural">Steel frame kits ↗</a><br>
+                <a class="plain" href="/lgs">What is light gauge steel?</a> · <a class="plain" href="/factory">Our
+                    factory</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© 2026 Infinity Living Options. Light gauge steel frame kits, Bali &amp; Lombok.</span>
+            <a href="#main">Back to top ↑</a>
+        </div>
+    </footer>
+</body>
+
+</html>

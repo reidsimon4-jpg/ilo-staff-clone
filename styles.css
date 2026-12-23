@@ -2572,6 +2572,14 @@ section {
   outline: none;
 }
 .cfg-email-form input[type="email"]:focus { border-color: var(--color-border-hover); }
+.config-more, .config-why { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 12px 14px; }
+.config-more { margin-bottom: 28px; }
+.config-why { margin-top: 16px; text-align: left; font-size: 0.85rem; }
+.config-more summary, .config-why summary { cursor: pointer; font-weight: 600; color: var(--color-text-secondary); }
+.config-more[open] summary { margin-bottom: 18px; }
+.config-more .config-group:last-child { margin-bottom: 4px; }
+.why-group { margin-top: 12px; }
+.why-group ul { margin: 6px 0 0; padding-left: 18px; color: var(--color-text-secondary); line-height: 1.5; }
 .config-disclaimer { font-size: 0.72rem; color: var(--color-text-muted); margin-top: 14px; line-height: 1.5; }
 
 /* --- Process strip --- */

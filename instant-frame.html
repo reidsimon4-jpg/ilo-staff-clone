@@ -66,9 +66,9 @@
             .if-lines td.num { font-weight: 600 }
         }
     </style>
-    <script src="/plan-check.js?v=1" defer></script>
+    <script src="/plan-check.js?v=2" defer></script>
     <script src="/phone-check.js?v=1" defer></script>
-    <script src="/instant-frame.js?v=5" defer></script>
+    <script src="/instant-frame.js?v=6" defer></script>
     <script src="/analytics.js?v=1" defer></script>
 </head>
 
@@ -101,7 +101,7 @@
                     <p class="lead">Upload your plan. We frame it in our design software and send you a 3D model of
                         your steel frame with its price on WhatsApp, usually within 15 minutes.</p>
                     <ol class="if-steps" id="how" aria-label="How it works">
-                        <li><strong>Upload your plan.</strong> A floor plan with dimensions (PDF, or a clear photo or screenshot), plus your WhatsApp number.</li>
+                        <li><strong>Upload your plan.</strong> A floor plan with dimensions (PDF, IFC model, or a clear photo or screenshot), plus your WhatsApp number.</li>
                         <li><strong>3D frame and price on WhatsApp.</strong> A view-only 3D model of your steel frame,
                             its weight and its price, usually within 15 minutes during Bali business hours.</li>
                         <li><strong>Design deposit.</strong> Pay by bank transfer. Our engineers finalise the frame
@@ -123,6 +123,7 @@
                         <input type="hidden" name="gauge">
                         <input type="hidden" name="scope">
                         <input type="hidden" name="region">
+                        <input type="hidden" name="building_answers">
                         <input type="hidden" name="estimate_lo">
                         <input type="hidden" name="estimate_hi">
                         <input type="hidden" name="design_deposit">
@@ -160,17 +161,17 @@
                                 </div>
                             </fieldset>
                             <label for="rq-plan" class="full">Floor plan with dimensions *<input id="rq-plan"
-                                    name="plan" type="file" required accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
+                                    name="plan" type="file" required accept=".pdf,.ifc,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
                                     aria-describedby="rq-plan-hint rq-plan-check"><span id="rq-plan-hint"
-                                    class="field-hint">PDF, JPG or PNG, up to 8 MB. A photo or screenshot is fine if the room
-                                    sizes can be read. CAD file? Export it as a PDF first.</span><span id="rq-plan-check"
+                                    class="field-hint">PDF, IFC, JPG or PNG, up to 8 MB. A photo or screenshot is fine if the room
+                                    sizes can be read. Other CAD file? Export it as a PDF or IFC first.</span><span id="rq-plan-check"
                                     class="field-hint plan-check" role="alert" hidden></span></label>
                             <label for="rq-message" class="full">Anything we should know?<textarea id="rq-message"
                                     name="message" rows="3" maxlength="2000"
                                     placeholder="Wall heights, roof pitch, site access, target start date…"></textarea></label>
                         </div>
                         <button class="button form-button" type="submit">Send my plan ↗</button>
-                        <p class="form-privacy">No plan yet? <a href="/frame-catalogue">Browse floor plans and 3D frames</a>, <a href="/frames">check regional prices</a> or use the quick estimate below.</p>
+                        <p class="form-privacy">No plan yet? <a href="/frame-catalogue">Browse floor plans and 3D frames</a>, <a href="/model-viewer">open your own IFC model in 3D</a>, <a href="/frames">check regional prices</a> or use the quick estimate below.</p>
                         <p class="form-privacy">Your details go straight to our project team and are never shared.</p>
                         <div id="request-status" class="form-status" role="status" tabindex="-1" hidden></div>
                     </form>
@@ -215,6 +216,33 @@
                                 <label><input type="radio" name="region" value="East Java"> East Java</label>
                             </div>
                         </fieldset>
+                        <fieldset class="if-field" style="border:0;padding:0;margin:0 0 18px">
+                            <legend>Wall height (optional)</legend>
+                            <div class="if-choices">
+                                <label><input type="radio" name="wallHeight" value="" checked> Not sure</label>
+                                <label><input type="radio" name="wallHeight" value="3.0"> Up to 3 m</label>
+                                <label><input type="radio" name="wallHeight" value="3.6"> Up to 3.6 m</label>
+                                <label><input type="radio" name="wallHeight" value="4.2"> Up to 4.2 m</label>
+                            </div>
+                        </fieldset>
+                        <fieldset class="if-field" style="border:0;padding:0;margin:0 0 18px">
+                            <legend>Widest space with no wall or post (optional)</legend>
+                            <div class="if-choices">
+                                <label><input type="radio" name="clearSpan" value="" checked> Not sure</label>
+                                <label><input type="radio" name="clearSpan" value="6"> Up to 6 m</label>
+                                <label><input type="radio" name="clearSpan" value="10"> Up to 10 m</label>
+                                <label><input type="radio" name="clearSpan" value="12"> Up to 12 m</label>
+                            </div>
+                        </fieldset>
+                        <fieldset class="if-field" style="border:0;padding:0;margin:0 0 18px">
+                            <legend>Layout (optional)</legend>
+                            <div class="if-choices">
+                                <label><input type="radio" name="layout" value="" checked> Not sure</label>
+                                <label><input type="radio" name="layout" value="open"> Open</label>
+                                <label><input type="radio" name="layout" value="normal"> Normal</label>
+                                <label><input type="radio" name="layout" value="many"> Many rooms</label>
+                            </div>
+                        </fieldset>
                         <input type="hidden" name="gauge" value="0.95">
                         <button class="button form-button" type="submit">Show my price ↗</button>
                         <div id="calc-error" class="if-error" role="alert" hidden></div>
@@ -224,6 +252,7 @@
                         <span class="tag">INDICATIVE PRICE RANGE</span>
                         <p class="if-range" id="r-range"></p>
                         <p id="r-kg"></p>
+                        <ul class="if-notes" id="r-why" hidden></ul>
                         <table class="if-lines" aria-label="What the price includes">
                             <tbody id="r-lines"></tbody>
                         </table>
