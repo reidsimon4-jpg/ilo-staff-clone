@@ -281,3 +281,7 @@ Search check 2026-12-22: ilo.net.au not in the top results for "light gauge stee
 2026-12-23: Backlog item 14(a) done. New article "Electrics, Plumbing and Air-Con in a Steel Frame Villa" (about 760 words) with FAQ and FAQPage schema; linked from articles.html and the walls and floors article; added to sitemap and llms.txt. Gap found: no article explained how services pass through the frame (pre-punched holes, what to settle before the frame is made). Only facts from /lgs and existing articles; no prices. Note: the run again started from a stale local main and redid item 1; discarded and used origin/seo-improvements.
 Files: article-electrics-plumbing-steel-frame-bali.html, articles.html, article-walls-floors-steel-frame-bali.html, sitemap.xml, llms.txt, SEO-LOG.md
 Next: backlog item 14(b) (older-page improvement pass).
+
+2026-12-24: Backlog item 14(b) done. Older-page pass: the electrics/plumbing and cladding articles had only 2-3 links in. Added Related reading links to both from the maintenance and build timeline articles, and a link to the electrics article from the inspection article's Services section. No new facts, no new numbers. Note: the run again started from a stale local main; used origin/seo-improvements (already contains main).
+Files: article-inspect-steel-frame-villa-bali.html, article-maintenance-steel-frame-villa-bali.html, article-build-timeline.html, SEO-LOG.md
+Next: backlog item 14(a) (new article on a topic buyers or builders search for).
