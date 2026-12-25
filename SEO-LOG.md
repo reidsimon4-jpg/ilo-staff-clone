@@ -285,3 +285,7 @@ Next: backlog item 14(b) (older-page improvement pass).
 2026-12-24: Backlog item 14(b) done. Older-page pass: the electrics/plumbing and cladding articles had only 2-3 links in. Added Related reading links to both from the maintenance and build timeline articles, and a link to the electrics article from the inspection article's Services section. No new facts, no new numbers. Note: the run again started from a stale local main; used origin/seo-improvements (already contains main).
 Files: article-inspect-steel-frame-villa-bali.html, article-maintenance-steel-frame-villa-bali.html, article-build-timeline.html, SEO-LOG.md
 Next: backlog item 14(a) (new article on a topic buyers or builders search for).
+
+2026-12-25: Backlog item 14(a) done. New article "Steel Frame Villas by Area: Canggu to Uluwatu" (about 860 words) with FAQ and FAQPage schema; linked from articles.html; added to sitemap and llms.txt. Gap found: no article by area for local searches. Only facts already on the site. Note: the run again started from a stale local branch and redid item 1; discarded (reset to origin/seo-improvements).
+Files: article-areas-steel-frame-villa-bali.html, articles.html, sitemap.xml, llms.txt, SEO-LOG.md
+Next: backlog item 14(b) (older-page improvement pass).
