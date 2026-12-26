@@ -1,4 +1,4 @@
-// WhatsApp number check for the Instant Frame form (Simon, 5 Dec 2026). A plan is only framed for a number that can
+// WhatsApp number check for the Instant Frame form. A plan is only framed for a number that can
 // get the result: IF-FKCO34 was framed and priced, then WhatsApp refused it because the typed number was one digit
 // short. Here the client picks a country and the number must have that country's mobile shape; the portal then waits
 // for the client's own WhatsApp message before Framer runs (the real proof the number works).
