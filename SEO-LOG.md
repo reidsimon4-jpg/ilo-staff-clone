@@ -289,3 +289,7 @@ Next: backlog item 14(a) (new article on a topic buyers or builders search for).
 2026-12-25: Backlog item 14(a) done. New article "Steel Frame Villas by Area: Canggu to Uluwatu" (about 860 words) with FAQ and FAQPage schema; linked from articles.html; added to sitemap and llms.txt. Gap found: no article by area for local searches. Only facts already on the site. Note: the run again started from a stale local branch and redid item 1; discarded (reset to origin/seo-improvements).
 Files: article-areas-steel-frame-villa-bali.html, articles.html, sitemap.xml, llms.txt, SEO-LOG.md
 Next: backlog item 14(b) (older-page improvement pass).
+
+2026-12-26: Backlog item 14(b) done. Older-page pass: the new areas article had only one link in. Added in-body links to it from the tight plot, hillside, build from overseas and rental investor articles. No new facts, no new numbers. Note: branch already contains main (merge reports up to date; a rebase would conflict on 77 commits).
+Files: article-tight-plot-bali.html, article-hillside-clifftop-steel-frame-bali.html, article-build-villa-from-overseas-bali.html, article-rental-villa-investor-bali.html, SEO-LOG.md
+Next: backlog item 14(a) (new article on a topic buyers or builders search for).
