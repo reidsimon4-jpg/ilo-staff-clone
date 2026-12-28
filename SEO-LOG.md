@@ -297,3 +297,7 @@ Next: backlog item 14(a) (new article on a topic buyers or builders search for).
 2026-12-27: Backlog item 14(a) done. New article "Permits for a Steel Frame Villa in Bali: Who Handles What" (about 700 words) with FAQ and FAQPage schema; linked from articles.html; added to sitemap and llms.txt. Gap found: owners search for who handles permits and the PBG, and no page covered it. Only facts already on the site (eight-step process, PBG, kit exclusions); no law details or prices. Note: branch already contains main.
 Files: article-permits-steel-frame-villa-bali.html, articles.html, sitemap.xml, llms.txt, SEO-LOG.md
 Next: backlog item 14(b) (older-page improvement pass).
+
+2026-12-28: Backlog item 14(b) done. Older-page pass: the permits article had only one link in. Added in-body links to it from the build from overseas and multi-villa articles, and to the build timeline Related reading list. No new facts, no new numbers. Note: the run started from a stale local main; used origin/seo-improvements (a rebase hit conflicts on 84 commits, aborted).
+Files: article-build-villa-from-overseas-bali.html, article-multi-villa-development-bali.html, article-build-timeline.html, SEO-LOG.md
+Next: backlog item 14(a) (new article on a topic buyers or builders search for).
