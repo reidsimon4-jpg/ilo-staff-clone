@@ -301,3 +301,7 @@ Next: backlog item 14(b) (older-page improvement pass).
 2026-12-28: Backlog item 14(b) done. Older-page pass: the permits article had only one link in. Added in-body links to it from the build from overseas and multi-villa articles, and to the build timeline Related reading list. No new facts, no new numbers. Note: the run started from a stale local main; used origin/seo-improvements (a rebase hit conflicts on 84 commits, aborted).
 Files: article-build-villa-from-overseas-bali.html, article-multi-villa-development-bali.html, article-build-timeline.html, SEO-LOG.md
 Next: backlog item 14(a) (new article on a topic buyers or builders search for).
+
+2026-12-29: Backlog item 14(a) done. New article "How a Steel Frame Is Made: Coil to Panel in Java" (about 850 words) with FAQ and FAQPage schema; linked from articles.html, the frame delivery and frame kit articles; added to sitemap and llms.txt. Gap found: no article explained how the frame is made in the factory (coil, decoiler, roll-former, panel assembly). Only facts from /factory, /lgs and /benefits; no prices.
+Note: the run started from a stale local main and redid item 1; discarded and used origin/seo-improvements (already contains main).
+Next: backlog item 14(b) (older-page improvement pass).
