@@ -309,3 +309,7 @@ Next: backlog item 14(b) (older-page improvement pass).
 2026-12-30: Backlog item 14(b) done. Older-page pass: the factory-making, wet-season, commercial, open-plan and floor-plan-price articles had only 3 links in. Added Related reading links from the tropical durability, LGS vs traditional, sustainability, architecture prefab articles, and in-body links from the multi-villa and electrics articles. No new facts, no new numbers. Note: branch already contains main (rebase hits conflicts on 85 commits; not used).
 Files: article-tropical-durability.html, article-lgs-vs-traditional.html, article-sustainability.html, article-architecture-prefab.html, article-multi-villa-development-bali.html, article-electrics-plumbing-steel-frame-bali.html, SEO-LOG.md
 Next: backlog item 14(a) (new article on a topic buyers or builders search for).
+
+2026-12-31: Backlog item 14(a) done. New article "Steel Frame vs Shipping Container Home in Bali" (about 1,100 words incl. FAQ) with FAQ and FAQPage schema; linked from articles.html, the prefab-vs-modular, tropical durability and heat articles; added to sitemap and llms.txt. Gap found: no page for buyers weighing container homes (competitor kontainerindonesia.co.id ranks for this). General reasoning only; no prices or statistics.
+Files: article-container-vs-steel-frame-bali.html, articles.html, article-prefab-vs-modular-lgs-bali.html, article-tropical-durability.html, article-heat-insulation-steel-frame-bali.html, sitemap.xml, llms.txt, SEO-LOG.md
+Next: backlog item 14(b) (older-page improvement pass).
