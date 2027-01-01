@@ -313,3 +313,7 @@ Next: backlog item 14(a) (new article on a topic buyers or builders search for).
 2026-12-31: Backlog item 14(a) done. New article "Steel Frame vs Shipping Container Home in Bali" (about 1,100 words incl. FAQ) with FAQ and FAQPage schema; linked from articles.html, the prefab-vs-modular, tropical durability and heat articles; added to sitemap and llms.txt. Gap found: no page for buyers weighing container homes (competitor kontainerindonesia.co.id ranks for this). General reasoning only; no prices or statistics.
 Files: article-container-vs-steel-frame-bali.html, articles.html, article-prefab-vs-modular-lgs-bali.html, article-tropical-durability.html, article-heat-insulation-steel-frame-bali.html, sitemap.xml, llms.txt, SEO-LOG.md
 Next: backlog item 14(b) (older-page improvement pass).
+
+2027-01-01: Backlog item 14(b) done. Older-page pass: the container vs steel frame article had only 4 links in. Added it to the Related reading lists of the LGS vs traditional, sustainability, earthquake, villa cost and architecture prefab articles. No new facts, no new numbers. Note: the run started from a stale local main; reset to origin/seo-improvements (already contains main).
+Files: article-lgs-vs-traditional.html, article-sustainability.html, article-earthquake-bali.html, article-villa-cost-bali.html, article-architecture-prefab.html, SEO-LOG.md
+Next: backlog item 14(a) (new article on a topic buyers or builders search for).
